@@ -35,10 +35,25 @@
     <title>ManaTomb</title>
   {{ end }}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1512">
+  <meta name="theme-color" content="#131316">
   <link rel="icon" href="/assets/manatomb-square-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/theme.css">
   <link rel="stylesheet" href="/assets/tailwind.css">
+  <script>
+    // Preserve mana notation when the symbol host is unavailable.
+    document.addEventListener("error", function (event) {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement)) return;
+      const symbol = image.src.match(/^https:\/\/svgs\.scryfall\.io\/card-symbols\/([A-Z0-9]+)\.svg$/);
+      if (!symbol) return;
+      const fallback = document.createElement("span");
+      fallback.className = "mt-mana-fallback";
+      fallback.textContent = image.closest("[data-card-oracle], [data-card-mana]") ? "{" + symbol[1] + "}" : symbol[1];
+      if (image.alt) fallback.setAttribute("aria-label", image.alt);
+      else fallback.setAttribute("aria-hidden", "true");
+      image.replaceWith(fallback);
+    }, true);
+  </script>
   <script src="{{ assetURL "brand.js" }}" defer></script>
   <style>
     body.mt-app {
@@ -61,6 +76,10 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+    }
+
+    body:is([data-page="decks-public"], [data-page="decks-list"], [data-page="cards-search"], [data-page="decks-import"]) .mt-page-shell {
+      max-width: 80rem;
     }
 
     .mt-skip-link {
@@ -2363,7 +2382,7 @@
     }
 
   </style>
-  {{ if eq .PageID "guest-home" }}
+  {{ if or (eq .PageID "guest-home") (eq .PageID "extras") }}
     <link rel="stylesheet" href="{{ assetURL "home.css" }}">
   {{ end }}
   {{ if eq .PageID "card-show" }}

@@ -28,7 +28,7 @@ var availableSiteThemes = []siteThemeOption{
 	{
 		Value:       siteThemeTomb,
 		Label:       "Tomb Brass",
-		Description: "Dark olive surfaces with warm brass accents.",
+		Description: "Charcoal surfaces with warm brass accents.",
 	},
 	{
 		Value:       siteThemeMoonlit,

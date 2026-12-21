@@ -6,8 +6,7 @@
 
 .mt-advanced-search-heading {
   max-width: 42rem;
-  margin: 0 auto clamp(1.25rem, 3vw, 1.8rem);
-  text-align: center;
+  margin: 0 0 1.5rem;
 }
 
 .mt-advanced-search-heading h1 {
@@ -39,7 +38,7 @@
 
 .mt-advanced-search-form {
   display: grid;
-  gap: clamp(1.5rem, 3vw, 2.25rem);
+  gap: 1.25rem;
 }
 
 .mt-advanced-search-section {
@@ -682,6 +681,26 @@
   transform: none;
 }
 
+@media (min-width: 960px) {
+  .mt-advanced-search-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
+  }
+
+  .mt-advanced-search-grid .mt-advanced-search-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5rem;
+    align-content: start;
+  }
+
+  .mt-advanced-search-grid .mt-advanced-search-field > :not(.mt-field-label) { grid-column: 1; }
+  .mt-advanced-search-grid .mt-field-label { margin: 0; }
+  .mt-advanced-search-section + .mt-advanced-search-section {
+    padding-top: 1rem;
+    border-top: 1px solid var(--mt-border-subtle);
+  }
+}
+
 @media (max-width: 719px) {
   .mt-advanced-search-heading {
     margin-bottom: 1.35rem;
@@ -695,20 +714,17 @@
     flex-wrap: wrap;
   }
 
-  .mt-advanced-search-field[data-type-filter-root],
-  .mt-advanced-search-metric-row {
+  .mt-advanced-search-field {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.4rem;
   }
 
-  .mt-advanced-search-field[data-type-filter-root] > .mt-field-label,
-  .mt-advanced-search-metric-row > .mt-field-label {
+  .mt-advanced-search-field > .mt-field-label {
     grid-column: 1;
     margin-top: 0;
   }
 
-  .mt-advanced-search-field[data-type-filter-root] > :not(.mt-field-label),
-  .mt-advanced-search-metric-row > :not(.mt-field-label) {
+  .mt-advanced-search-field > :not(.mt-field-label) {
     grid-column: 1;
   }
 

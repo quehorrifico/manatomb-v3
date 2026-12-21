@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   min-width: 0;
-  min-height: 12.5rem;
+  min-height: 9rem;
   grid-template-columns: 7.25rem minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid var(--mt-border-subtle);
@@ -30,7 +30,7 @@
 .mt-deck-tile__media {
   display: grid;
   height: 100%;
-  min-height: 12.5rem;
+  min-height: 9rem;
   place-items: center;
   overflow: hidden;
   border-right: 1px solid var(--mt-border-subtle);
@@ -202,7 +202,7 @@
 
 @media (max-width: 479px) {
   .mt-deck-tile {
-    grid-template-columns: 6.25rem minmax(0, 1fr);
+    grid-template-columns: 5rem minmax(0, 1fr);
   }
 
   .mt-deck-tile__identity img {

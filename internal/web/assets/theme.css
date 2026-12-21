@@ -78,14 +78,14 @@ html[data-theme="classic"],
 
 html[data-theme="tomb"],
 [data-theme-preview="tomb"] {
-  --mt-palette-bg: #141614;
-  --mt-palette-surface: #1e211e;
-  --mt-palette-raised: #2b302c;
-  --mt-palette-border-subtle: #3b403b;
-  --mt-palette-border: #7c8279;
+  --mt-palette-bg: #131316;
+  --mt-palette-surface: #1e1e23;
+  --mt-palette-raised: #29292f;
+  --mt-palette-border-subtle: #393940;
+  --mt-palette-border: #82828e;
   --mt-palette-text: #f5f0e8;
-  --mt-palette-text-soft: #d8dbd1;
-  --mt-palette-muted: #b7bbb1;
+  --mt-palette-text-soft: #dddce4;
+  --mt-palette-muted: #bdbbc5;
   --mt-palette-disabled: #81747b;
   --mt-palette-accent: #e5b466;
   --mt-palette-accent-strong: #f1c780;
@@ -1019,3 +1019,11 @@ body[data-page="decks-new-commander"] .mt-btn:hover {
   font-size: var(--mt-caption);
 }
 .mt-card-detail-modal__printing-sort select { width: auto; max-width: 100%; }
+
+.mt-mana-fallback {
+  display: inline-block;
+  text-align: center;
+  font-size: var(--mt-caption);
+  font-weight: 700;
+  line-height: 1.25;
+}

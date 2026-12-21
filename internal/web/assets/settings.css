@@ -8,24 +8,23 @@ body[data-page="settings"] *::after {
 .mt-settings-page {
   width: min(100% - 2rem, 68rem);
   margin: 0 auto;
-  padding: clamp(2rem, 5vw, 4.5rem) 0 4rem;
+  padding: .75rem 0 3rem;
 }
 
 .mt-settings-header {
   display: grid;
   width: 100%;
-  justify-items: center;
-  gap: 0;
-  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
-  text-align: center;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-bottom: 1.5rem;
 }
 
 .mt-settings-back {
   display: inline-flex;
-  justify-self: start;
+  grid-area: 1 / 2;
   align-items: center;
   gap: 0.35rem;
-  margin-top: 1rem;
+  margin-top: 0;
   color: var(--mt-text-muted);
   font-size: var(--mt-caption);
   font-weight: 700;
@@ -61,6 +60,8 @@ body[data-page="settings"] *::after {
 }
 
 .mt-settings-section {
+  border-top: 1px solid var(--mt-border-subtle);
+  padding-top: 1.5rem;
   display: grid;
   grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
   gap: clamp(1.5rem, 5vw, 4.5rem);
@@ -68,7 +69,7 @@ body[data-page="settings"] *::after {
 }
 
 .mt-settings-section + .mt-settings-section {
-  margin-top: clamp(2.75rem, 7vw, 5rem);
+  margin-top: 1.5rem;
 }
 
 .mt-settings-section__heading h2 {
@@ -254,12 +255,12 @@ body[data-page="settings"] *::after {
 
 @media (max-width: 720px) {
   .mt-settings-page {
-    width: min(100% - 1.5rem, 68rem);
-    padding-top: 2rem;
+    width: 100%;
+    padding-top: .5rem;
   }
 
   .mt-settings-header {
-    margin-bottom: 2.75rem;
+    margin-bottom: 1rem;
   }
 
   .mt-settings-section {
@@ -268,7 +269,7 @@ body[data-page="settings"] *::after {
   }
 
   .mt-settings-section + .mt-settings-section {
-    margin-top: 3rem;
+    margin-top: 1rem;
   }
 
   .mt-theme-grid,

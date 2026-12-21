@@ -1,5 +1,5 @@
 .mt-deck-import-page {
-  width: min(100%, 62rem);
+  width: min(100%, 76rem);
   margin-inline: auto;
   padding: clamp(0.5rem, 2.5vw, 1.5rem) 0 clamp(2rem, 5vw, 4rem);
   color: var(--mt-text-soft);
@@ -14,8 +14,7 @@
 
 .mt-deck-import-heading {
   width: min(100%, 48rem);
-  margin: 0 auto clamp(1.5rem, 4vw, 2.5rem);
-  text-align: center;
+  margin: 0 0 1rem;
 }
 
 .mt-deck-import-heading h1 {
@@ -30,7 +29,7 @@
 
 .mt-deck-import-heading p {
   max-width: 42rem;
-  margin: 0.8rem auto 0;
+  margin: 0.8rem 0 0;
   color: var(--mt-text-muted);
   font-size: 0.98rem;
   line-height: 1.65;
@@ -38,7 +37,8 @@
 
 .mt-deck-import-paste {
   display: grid;
-  width: min(100%, 52rem);
+  width: 100%;
+  min-width: 0;
   margin-inline: auto;
   gap: 0.85rem;
 }
@@ -277,6 +277,24 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+}
+
+.mt-import-example { margin-top: 1rem; color: var(--mt-accent-text); }
+.mt-import-example summary { cursor: pointer; font-weight: 600; padding-block: .6rem; }
+.mt-import-example pre {
+  font: var(--mt-ui)/1.65 var(--mt-font-sans);
+  white-space: pre-wrap;
+  color: var(--mt-text-soft);
+  border-left: 2px solid var(--mt-border);
+  padding-left: 1rem;
+}
+
+@media (min-width: 840px) {
+  .mt-deck-import-page {
+    display: grid;
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+    gap: 3rem;
+  }
 }
 
 @media (max-width: 720px) {

@@ -406,7 +406,7 @@
 
 .mt-public-decks-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: 0.85rem;
 }
 
@@ -501,4 +501,24 @@ body[data-page="decks-public"] .mt-btn:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+}
+
+@media (min-width: 960px) {
+  .mt-public-decks-page {
+    display: grid;
+    grid-template-columns: clamp(17rem, 24vw, 21rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem var(--mt-space);
+  }
+
+  .mt-public-decks-heading { grid-column: 1 / -1; }
+  .mt-public-decks-page .mt-public-decks-browser {
+    margin: 0;
+    border-right: 1px solid var(--mt-border-subtle);
+    padding-right: 1.25rem;
+  }
+
+  .mt-public-decks-page .mt-public-decks-filter-grid,
+  .mt-public-decks-page .mt-public-decks-color-section { grid-template-columns: minmax(0, 1fr); }
+  .mt-public-decks-page .mt-public-decks-results { margin: 0; }
 }

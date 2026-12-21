@@ -9,6 +9,79 @@
     </div>
 
     <section class="mt-card-hero" aria-labelledby="card-detail-title">
+      <div class="mt-card-primary-head">
+        <h1 id="card-detail-title" data-card-name class="mt-card-primary-line">{{ $ctx.Card.Name }}</h1>
+        {{ if .CurrentUser }}
+          <div class="mt-card-action-stack">
+            <div class="mt-card-actions" aria-label="Card actions">
+              <form method="POST" action="/cards/favorites/printing" data-card-favorite-form>
+                <input type="hidden" name="scryfall_id" value="{{ $ctx.Card.ScryfallID }}" data-card-favorite-scryfall-id>
+                <input type="hidden" name="favorite_action" value="{{ if $ctx.SelectedPrintingIsFavorited }}unfavorite{{ else }}favorite{{ end }}" data-card-favorite-action>
+                <input type="hidden" name="return_to" value="{{ $ctx.CurrentPath }}" data-card-favorite-return-to>
+                <button type="submit"
+                        class="mt-heart-button{{ if $ctx.SelectedPrintingIsFavorited }} is-loved{{ end }}"
+                        title="{{ if $ctx.SelectedPrintingIsFavorited }}Remove this printing from favorites{{ else }}Favorite this printing{{ end }}"
+                        aria-label="{{ if $ctx.SelectedPrintingIsFavorited }}Remove this printing from favorites{{ else }}Favorite this printing{{ end }}"
+                        {{ if not $ctx.Card.ScryfallID }}disabled{{ end }}
+                        data-card-favorite-button>
+                  <span class="mt-heart-button__symbol" data-card-favorite-symbol aria-hidden="true">{{ if $ctx.SelectedPrintingIsFavorited }}♥{{ else }}♡{{ end }}</span>
+                </button>
+              </form>
+              <button type="button"
+                      class="mt-btn mt-btn--primary mt-btn--sm"
+                      data-open-deck-picker
+                      data-card-name="{{ $ctx.Card.Name }}">
+                Add To Deck
+              </button>
+              <details class="mt-card-profile-art" data-card-profile-art-menu>
+                <summary class="mt-btn mt-btn--secondary mt-btn--sm">Use Art</summary>
+                <div class="mt-card-profile-art__menu">
+                  <form method="POST" action="/profile/art" data-card-profile-art-form>
+                    <input type="hidden" name="target" value="picture">
+                    <input type="hidden" name="scryfall_id" value="{{ $ctx.Card.ScryfallID }}" data-card-profile-art-scryfall-id>
+                    <input type="hidden" name="return_to" value="{{ $ctx.CurrentPath }}">
+                    <button type="submit">Set as profile picture</button>
+                  </form>
+                  <form method="POST" action="/profile/art" data-card-profile-art-form>
+                    <input type="hidden" name="target" value="background">
+                    <input type="hidden" name="scryfall_id" value="{{ $ctx.Card.ScryfallID }}" data-card-profile-art-scryfall-id>
+                    <input type="hidden" name="return_to" value="{{ $ctx.CurrentPath }}">
+                    <button type="submit">Set as profile background</button>
+                  </form>
+                </div>
+              </details>
+            </div>
+            <p class="mt-card-profile-art__status" data-card-profile-art-status role="status" aria-live="polite"></p>
+            <p class="mt-card-favorite-context"
+               data-card-favorite-context
+               role="status"
+               aria-live="polite"
+               {{ if eq $ctx.FavoritePrintingCount 0 }}hidden{{ end }}>
+              {{ if $ctx.SelectedPrintingIsFavorited }}
+                {{ if eq $ctx.OtherFavoritePrintingCount 1 }}
+                  This printing and 1 other are in your favorites.
+                {{ else if gt $ctx.OtherFavoritePrintingCount 1 }}
+                  This printing and {{ $ctx.OtherFavoritePrintingCount }} others are in your favorites.
+                {{ else }}
+                  This printing is in your favorites.
+                {{ end }}
+              {{ else if eq $ctx.OtherFavoritePrintingCount 1 }}
+                You favorited another printing.
+              {{ else if gt $ctx.OtherFavoritePrintingCount 1 }}
+                You favorited {{ $ctx.OtherFavoritePrintingCount }} other printings.
+              {{ end }}
+            </p>
+          </div>
+        {{ else }}
+          <div class="mt-card-actions" aria-label="Card actions">
+            <a href="/login?next={{ urlquery $ctx.CurrentPath }}"
+               class="mt-btn mt-btn--primary mt-btn--sm"
+               data-card-add-login-link>
+              Add To Deck
+            </a>
+          </div>
+        {{ end }}
+      </div>
       <div class="mt-card-visual">
         <div class="mt-card-art-shell" data-card-hero-shell>
           {{ if $ctx.Card.ImageURI }}
@@ -38,80 +111,6 @@
 
       <article class="mt-card-info">
         <section class="mt-card-primary-group" aria-label="Card details">
-          <div class="mt-card-primary-head">
-            <h1 id="card-detail-title" data-card-name class="mt-card-primary-line">{{ $ctx.Card.Name }}</h1>
-            {{ if .CurrentUser }}
-              <div class="mt-card-action-stack">
-                <div class="mt-card-actions" aria-label="Card actions">
-                  <form method="POST" action="/cards/favorites/printing" data-card-favorite-form>
-                    <input type="hidden" name="scryfall_id" value="{{ $ctx.Card.ScryfallID }}" data-card-favorite-scryfall-id>
-                    <input type="hidden" name="favorite_action" value="{{ if $ctx.SelectedPrintingIsFavorited }}unfavorite{{ else }}favorite{{ end }}" data-card-favorite-action>
-                    <input type="hidden" name="return_to" value="{{ $ctx.CurrentPath }}" data-card-favorite-return-to>
-                    <button type="submit"
-                            class="mt-heart-button{{ if $ctx.SelectedPrintingIsFavorited }} is-loved{{ end }}"
-                            title="{{ if $ctx.SelectedPrintingIsFavorited }}Remove this printing from favorites{{ else }}Favorite this printing{{ end }}"
-                            aria-label="{{ if $ctx.SelectedPrintingIsFavorited }}Remove this printing from favorites{{ else }}Favorite this printing{{ end }}"
-                            {{ if not $ctx.Card.ScryfallID }}disabled{{ end }}
-                            data-card-favorite-button>
-                      <span class="mt-heart-button__symbol" data-card-favorite-symbol aria-hidden="true">{{ if $ctx.SelectedPrintingIsFavorited }}♥{{ else }}♡{{ end }}</span>
-                    </button>
-                  </form>
-                  <button type="button"
-                          class="mt-btn mt-btn--primary mt-btn--sm"
-                          data-open-deck-picker
-                          data-card-name="{{ $ctx.Card.Name }}">
-                    Add To Deck
-                  </button>
-                  <details class="mt-card-profile-art" data-card-profile-art-menu>
-                    <summary class="mt-btn mt-btn--secondary mt-btn--sm">Use Art</summary>
-                    <div class="mt-card-profile-art__menu">
-                      <form method="POST" action="/profile/art" data-card-profile-art-form>
-                        <input type="hidden" name="target" value="picture">
-                        <input type="hidden" name="scryfall_id" value="{{ $ctx.Card.ScryfallID }}" data-card-profile-art-scryfall-id>
-                        <input type="hidden" name="return_to" value="{{ $ctx.CurrentPath }}">
-                        <button type="submit">Set as profile picture</button>
-                      </form>
-                      <form method="POST" action="/profile/art" data-card-profile-art-form>
-                        <input type="hidden" name="target" value="background">
-                        <input type="hidden" name="scryfall_id" value="{{ $ctx.Card.ScryfallID }}" data-card-profile-art-scryfall-id>
-                        <input type="hidden" name="return_to" value="{{ $ctx.CurrentPath }}">
-                        <button type="submit">Set as profile background</button>
-                      </form>
-                    </div>
-                  </details>
-                </div>
-                <p class="mt-card-profile-art__status" data-card-profile-art-status role="status" aria-live="polite"></p>
-                <p class="mt-card-favorite-context"
-                   data-card-favorite-context
-                   role="status"
-                   aria-live="polite"
-                   {{ if eq $ctx.FavoritePrintingCount 0 }}hidden{{ end }}>
-                  {{ if $ctx.SelectedPrintingIsFavorited }}
-                    {{ if eq $ctx.OtherFavoritePrintingCount 1 }}
-                      This printing and 1 other are in your favorites.
-                    {{ else if gt $ctx.OtherFavoritePrintingCount 1 }}
-                      This printing and {{ $ctx.OtherFavoritePrintingCount }} others are in your favorites.
-                    {{ else }}
-                      This printing is in your favorites.
-                    {{ end }}
-                  {{ else if eq $ctx.OtherFavoritePrintingCount 1 }}
-                    You favorited another printing.
-                  {{ else if gt $ctx.OtherFavoritePrintingCount 1 }}
-                    You favorited {{ $ctx.OtherFavoritePrintingCount }} other printings.
-                  {{ end }}
-                </p>
-              </div>
-            {{ else }}
-              <div class="mt-card-actions" aria-label="Card actions">
-                <a href="/login?next={{ urlquery $ctx.CurrentPath }}"
-                   class="mt-btn mt-btn--primary mt-btn--sm"
-                   data-card-add-login-link>
-                  Add To Deck
-                </a>
-              </div>
-            {{ end }}
-          </div>
-
           <div data-card-mana class="mt-card-primary-line mt-card-primary-mana">
             {{ if $ctx.Card.ManaCost }}<span class="font-mono">{{ $ctx.Card.ManaCost }}</span>{{ else }}No mana cost{{ end }}
           </div>

@@ -39,7 +39,7 @@ func TestSharedLayoutOwnsTheOnlyMainLandmark(t *testing.T) {
 func TestSharedLayoutProvidesSkipNavigationAndBrowserIdentity(t *testing.T) {
 	body := renderTemplate(t, "login", TemplateData{})
 	for _, needle := range []string{
-		`<meta name="theme-color" content="#0b1512">`,
+		`<meta name="theme-color" content="#131316">`,
 		`getPropertyValue('--mt-palette-bg')`,
 		`<link rel="icon" href="/assets/manatomb-square-logo.svg" type="image/svg+xml">`,
 		`<a class="mt-skip-link" href="#main-content">Skip to content</a>`,

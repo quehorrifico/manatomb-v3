@@ -1,31 +1,30 @@
 .mt-guest-home {
-  max-width: 56rem;
+  max-width: 60rem;
   margin-inline: auto;
   padding-block: clamp(1rem, 8vh, 6rem) 3rem;
 }
 
 .mt-home-masthead {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 .mt-home-masthead h1 {
   display: flex;
   align-items: center;
   gap: .2em;
-  padding-bottom: .32em;
-  font: bold clamp(2rem, 6vw, 4rem)/1 var(--mt-font-display);
+  padding-bottom: .55em;
+  font: bold clamp(2rem, 5vw, 3.25rem)/1 var(--mt-font-display);
   letter-spacing: -.045em;
 }
 
 .mt-home-masthead .mt-brand-mark { width: .94em; }
-.mt-home-landscape { width: 53%; color: var(--mt-accent); }
 .mt-home-search-shell { min-height: 3.5rem; }
 .mt-home-search-shell .mt-home-search-input { padding-inline: 1.15rem; }
 .mt-home-links {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 1rem clamp(1rem, 3vw, 2rem);
   margin-top: 1.25rem;
 }
@@ -39,7 +38,6 @@
   font-weight: 600;
 }
 
-.mt-home-action:last-child { margin-left: auto; }
 .mt-home-action:not(.mt-btn):hover { color: var(--mt-accent-text); text-decoration: underline; }
 .mt-home-games { margin-top: clamp(2rem, 7vh, 5rem); }
 .mt-home-games h2 {
@@ -51,6 +49,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 2rem;
+  border-top: 1px solid var(--mt-border-subtle);
 }
 
 .mt-home-list a {
@@ -58,7 +57,7 @@
   grid-template-columns: 2rem 1fr;
   gap: .25rem 1rem;
   padding: 1.25rem 0;
-  border-top: 1px solid var(--mt-border-subtle);
+  border-bottom: 1px solid var(--mt-border-subtle);
 }
 
 .mt-home-list a:hover { color: var(--mt-accent-text); border-color: var(--mt-accent); }
@@ -74,12 +73,29 @@
 
 .mt-home-list span { font-size: var(--mt-ui); color: var(--mt-text-muted); }
 
+@media (min-width: 58rem) {
+  .mt-home-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mt-home-list a { display: flex; flex-direction: column; gap: .55rem; border-bottom: 0; }
+  .mt-home-list svg { margin-bottom: .4rem; }
+}
+
 @media (max-width: 44rem) {
   .mt-guest-home { padding-block: 1.25rem; }
-  .mt-home-landscape { width: 44%; }
   .mt-home-links { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
-  .mt-home-action:last-child { margin-left: 0; }
+  .mt-home-action:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .mt-home-list { grid-template-columns: 1fr; }
   .mt-home-list a { padding-block: .9rem; }
   .mt-home-games { margin-top: 1.75rem; }
 }
+
+.mt-games-page { max-width: 68rem; margin: 1rem auto; }
+.mt-games-solo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 2rem;
+}
+.mt-games-solo h2 { font-weight: 700; }
+.mt-games-solo p { margin-top: .35rem; max-width: 60ch; color: var(--mt-text-muted); }
