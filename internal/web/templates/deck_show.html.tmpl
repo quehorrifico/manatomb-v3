@@ -1127,6 +1127,7 @@
               credentials: 'same-origin',
               signal: requestController ? requestController.signal : undefined
             });
+            if (token !== requestToken) return;
             if (!res.ok) {
               closeSuggestions();
               return;
@@ -1144,15 +1145,8 @@
         }
 
         function scheduleSuggestions() {
-          if (suggestionTimer) window.clearTimeout(suggestionTimer);
-          if (requestController) {
-            requestController.abort();
-            requestController = null;
-          }
-          if (String(addInput.value || '').trim().length < 2) {
-            closeSuggestions();
-            return;
-          }
+          closeSuggestions();
+          if (String(addInput.value || '').trim().length < 2) return;
           suggestionTimer = window.setTimeout(function () {
             suggestionTimer = 0;
             fetchSuggestions();

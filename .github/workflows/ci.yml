@@ -26,6 +26,7 @@ jobs:
       - run: npm run build:css
       - name: Verify generated CSS is committed
         run: git diff --exit-code -- internal/web/assets/tailwind.css
+      - run: node --test internal/web/assets/*.test.cjs
       - run: go test ./...
       - run: go vet ./...
       - run: go build ./cmd/server

@@ -55,6 +55,8 @@ type App struct {
 	rateLimits          *appRateLimiters
 	packCatalogMu       sync.Mutex
 	packCatalog         *packOpeningCatalogSnapshot
+	cardSearchTypes     cardSearchSuggestionCache
+	cardSearchSets      cardSearchSuggestionCache
 }
 
 type TemplateData struct {

@@ -894,7 +894,7 @@ func countCardSearchMatches(
 	var total int
 	err := db.QueryRowContext(
 		ctx,
-		`SELECT COUNT(*) `+plan.CountFromSQL+` WHERE `+whereSQL+plan.FilterSQL,
+		`SELECT COUNT(*) `+plan.CountFromSQL+` WHERE `+whereSQL+plan.FilterSQL+plan.CountFilterSQL,
 		args...,
 	).Scan(&total)
 	return total, err

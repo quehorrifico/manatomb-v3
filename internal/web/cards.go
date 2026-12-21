@@ -2352,12 +2352,6 @@ func (a *App) HandleCardList(w http.ResponseWriter, r *http.Request) {
 
 	user := CurrentUser(r)
 
-	typeOptions, typeOptionsErr := loadCardSearchTypeSuggestions(r, a.DB)
-	if typeOptionsErr != nil || len(typeOptions) == 0 {
-		typeOptions = fallbackCardTypeSuggestions()
-	}
-	setSuggestions, _ := loadCardSearchSetSuggestions(r, a.DB)
-
 	var results []cards.Card
 	searchParams := req.searchParams(48)
 	searchParams.Page = req.Page
@@ -2406,6 +2400,7 @@ func (a *App) HandleCardList(w http.ResponseWriter, r *http.Request) {
 	}
 
 	flash := readFlash(w, r)
+	typeOptions, setSuggestions := a.cardSearchSuggestions(r)
 	filterForm := buildCardSearchPageData(req, typeOptions, setSuggestions, true, false)
 	meta := defaultPageMeta("cards_list")
 	if query := truncateShareText(req.NameQuery, 48); query != "" {
@@ -2467,11 +2462,7 @@ func (a *App) HandleCardSearch(w http.ResponseWriter, r *http.Request) {
 
 	user := CurrentUser(r)
 	flash := readFlash(w, r)
-	typeOptions, typeOptionsErr := loadCardSearchTypeSuggestions(r, a.DB)
-	if typeOptionsErr != nil || len(typeOptions) == 0 {
-		typeOptions = fallbackCardTypeSuggestions()
-	}
-	setSuggestions, _ := loadCardSearchSetSuggestions(r, a.DB)
+	typeOptions, setSuggestions := a.cardSearchSuggestions(r)
 
 	data := TemplateData{
 		CurrentUser: user,
