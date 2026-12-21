@@ -5,6 +5,8 @@ Search cards from a local Scryfall-powered database, build decks across formats,
 
 This project also serves as a full‑stack learning environment focused on **Go**, **PostgreSQL**, **TailwindCSS**, and maintainable backend architecture.
 
+Read the [product walkthrough](docs/product-walkthrough.md) to follow a deck from a guest draft through playtesting, account saving, and publication.
+
 The [v2 Commander CPU playtesting roadmap](docs/v2/README.md) documents the next
 release's scope, Forge feasibility gates, task status, and agent workflow.
 
