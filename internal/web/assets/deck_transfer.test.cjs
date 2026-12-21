@@ -69,3 +69,19 @@ test('cheapest printing application keeps commander and board versions consisten
  assert.equal(protectedCommander.boardCardMeta.main.Leader.printID,'cheap');
  assert.equal(applyCheapestPrintings(original,{leader:{cardID:'wrong-oracle',printID:'wrong',priceUSD:'0.01'}}).commanderPrintID,'old');
 });
+
+test('board selection precedes preview truncation and preserves main copies', () => {
+  const small = { ...deck, cards: { Commander: 1, Bolt: 1 } };
+  for (const type of ['text', 'csv', 'clipboard']) {
+    for (const side of [true, false]) {
+      for (const maybe of [true, false]) {
+        const options = { ...all, side, maybe, sections: false };
+        const full = formatExport(small, type, options);
+        assert.match(full, /main-id/);
+        assert.equal(full.includes('side-id'), side);
+        assert.equal(full.includes('Maybe'), maybe);
+        assert.equal(formatExport(small, type, options, 3).includes('Maybe'), maybe && !side);
+      }
+    }
+  }
+});

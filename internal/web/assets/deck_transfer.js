@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  function exportRows(deck) {
+  function exportRows(deck, options) {
     var rows = [];
     var commander = String(deck.commanderName || '').trim();
     function metaFor(board, name) {
@@ -10,6 +10,7 @@
     }
     if (commander) rows.push({ section: 'Commander', name: commander, qty: 1, meta: (deck.cardMeta && deck.cardMeta[commander]) || metaFor('main', commander) });
     [['main', 'cards', 'Mainboard'], ['side', 'sideboardCards', 'Sideboard'], ['maybe', 'maybeCards', 'Maybeboard']].forEach(function (board) {
+      if (board[0] !== "main" && options && options[board[0]] === false) return;
       Object.keys(deck[board[1]] || {}).sort(function (a, b) { return a.localeCompare(b); }).forEach(function (name) {
         var qty = Number(deck[board[1]][name]) || 0;
         if (board[0] === 'main' && name.toLowerCase() === commander.toLowerCase()) qty--;
@@ -26,7 +27,7 @@
 
   // Preview and full export use the same formatter; the limit counts card rows.
   function formatExport(deck, type, options, limit) {
-    var rows = exportRows(deck);
+    var rows = exportRows(deck, options);
     if (limit != null) rows = rows.slice(0, limit);
     if (!rows.length) return '';
     if (type === 'csv') {
@@ -136,7 +137,7 @@
     }
     function updatePreview() {
       var content = formatExport(config.getDeck(), type.value, options(), 3);
-      preview.textContent = content || 'Add cards to your deck to preview an export.';
+      preview.textContent = content || 'No cards to export with these options.';
       exportSubmit.disabled = !content;
       exportSubmit.textContent = type.value === 'clipboard' ? 'Copy to clipboard' : type.value === 'csv' ? 'Download CSV' : 'Download text';
       exportStatus.textContent = '';
