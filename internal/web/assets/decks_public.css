@@ -1,19 +1,19 @@
 .mt-public-decks-page {
   width: 100%;
   margin: 0 auto;
-  padding: clamp(1rem, 3vw, 2rem) 0 2rem;
+  padding: .5rem 0 2rem;
 }
 
 .mt-public-decks-heading {
   max-width: 38rem;
-  margin: 0 auto;
-  text-align: center;
+  margin: 0;
 }
 
 .mt-public-decks-heading h1 {
   margin: 0;
   color: var(--mt-text);
-  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.08;
@@ -28,7 +28,7 @@
 
 .mt-public-decks-browser {
   width: 100%;
-  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+  margin: var(--mt-space) auto 0;
 }
 
 .mt-public-decks-search {
@@ -49,7 +49,7 @@
   display: block;
   margin-bottom: 0.45rem;
   color: var(--mt-text-soft);
-  font-size: 0.75rem;
+  font-size: var(--mt-caption);
   font-weight: 650;
   letter-spacing: 0.045em;
 }
@@ -63,7 +63,7 @@
   cursor: pointer;
   list-style: none;
   color: var(--mt-text);
-  font-size: 0.88rem;
+  font-size: var(--mt-ui);
   font-weight: 700;
 }
 
@@ -128,7 +128,7 @@
 .mt-public-decks-archetypes > p {
   margin: -0.1rem 0 0.55rem;
   color: var(--mt-text-muted);
-  font-size: 0.76rem;
+  font-size: var(--mt-caption);
   line-height: 1.45;
 }
 
@@ -162,7 +162,7 @@
   background: var(--mt-surface);
   padding: 0.3rem 0.58rem;
   color: var(--mt-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--mt-caption);
   line-height: 1.2;
 }
 
@@ -211,7 +211,7 @@
   align-items: center;
   gap: 0.55rem;
   color: var(--mt-text-soft);
-  font-size: 0.86rem;
+  font-size: var(--mt-ui);
   line-height: 1.4;
   cursor: pointer;
 }
@@ -237,7 +237,7 @@
 .mt-public-decks-colors > p {
   margin: -0.1rem 0 0.55rem;
   color: var(--mt-text-muted);
-  font-size: 0.76rem;
+  font-size: var(--mt-caption);
   line-height: 1.45;
 }
 
@@ -427,7 +427,7 @@
   max-width: 30rem;
   margin: 0.5rem auto 0;
   color: var(--mt-text-muted);
-  font-size: 0.82rem;
+  font-size: var(--mt-caption);
   line-height: 1.55;
 }
 
@@ -449,7 +449,7 @@
 
 .mt-public-decks-pagination__page {
   color: var(--mt-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--mt-caption);
   font-weight: 650;
 }
 

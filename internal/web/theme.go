@@ -28,7 +28,7 @@ var availableSiteThemes = []siteThemeOption{
 	{
 		Value:       siteThemeTomb,
 		Label:       "Tomb Brass",
-		Description: "Buried amethyst surfaces with antique brass accents.",
+		Description: "Dark olive surfaces with warm brass accents.",
 	},
 	{
 		Value:       siteThemeMoonlit,

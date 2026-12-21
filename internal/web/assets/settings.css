@@ -27,7 +27,7 @@ body[data-page="settings"] *::after {
   gap: 0.35rem;
   margin-top: 1rem;
   color: var(--mt-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--mt-caption);
   font-weight: 700;
   text-decoration: none;
 }
@@ -45,7 +45,8 @@ body[data-page="settings"] *::after {
 .mt-settings-header h1 {
   margin: 0;
   color: var(--mt-text);
-  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 760;
   letter-spacing: -0.05em;
   line-height: 0.95;
@@ -55,7 +56,7 @@ body[data-page="settings"] *::after {
 .mt-settings-section__heading p {
   margin: 0.65rem 0 0;
   color: var(--mt-text-muted);
-  font-size: 0.82rem;
+  font-size: var(--mt-caption);
   line-height: 1.55;
 }
 
@@ -105,7 +106,7 @@ body[data-page="settings"] *::after {
   align-items: center;
   gap: 0.8rem;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.75rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
   padding: 0.85rem;
   color: var(--mt-text);
@@ -164,7 +165,7 @@ body[data-page="settings"] *::after {
 
 .mt-theme-choice__copy strong {
   color: var(--mt-palette-text);
-  font-size: 0.82rem;
+  font-size: var(--mt-caption);
   font-weight: 720;
 }
 
@@ -222,7 +223,7 @@ body[data-page="settings"] *::after {
   padding: 0.75rem 0.1rem;
   overflow-wrap: anywhere;
   color: var(--mt-text-soft);
-  font-size: 0.9rem;
+  font-size: var(--mt-ui);
 }
 
 .mt-settings-form__actions,
@@ -238,7 +239,7 @@ body[data-page="settings"] *::after {
   min-height: 1rem;
   margin: 0;
   color: var(--mt-text-muted);
-  font-size: 0.7rem;
+  font-size: var(--mt-caption);
   text-align: right;
 }
 

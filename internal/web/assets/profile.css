@@ -7,7 +7,7 @@
   min-height: 12.5rem;
   overflow: hidden;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.8rem;
+  border-radius: var(--mt-radius-panel);
   background: var(--mt-surface);
 }
 
@@ -46,7 +46,7 @@
   overflow: hidden;
   place-items: center;
   border: 1px solid var(--mt-border-control);
-  border-radius: 0.5rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface-strong);
   box-shadow: var(--mt-shadow-card);
   color: var(--mt-text-soft);
@@ -278,7 +278,7 @@
   flex-wrap: wrap;
   gap: 0.2rem;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.5rem;
+  border-radius: var(--mt-radius);
   padding: 0.2rem;
 }
 
@@ -316,7 +316,7 @@
   overflow: hidden;
   place-items: center;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.5rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
   color: var(--mt-text-muted);
   font-size: 0.7rem;
@@ -525,7 +525,7 @@
   overflow: hidden;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--mt-accent) 38%, transparent);
-  border-radius: 0.5rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
   color: var(--mt-text-muted);
   font-size: 0.7rem;
@@ -660,7 +660,7 @@
   align-items: center;
   gap: 0.75rem;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.55rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
   padding: 0.55rem;
   color: var(--mt-text-soft);
@@ -731,7 +731,7 @@
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.5rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
 }
 

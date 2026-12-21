@@ -51,7 +51,7 @@ func TestDeckShowUsesPrimaryDecklistWorkspaceAndSharedAssets(t *testing.T) {
 		`id="deck-commander-trigger"`,
 		`aria-label="Open commander actions"`,
 		`class="sr-only">Search cards to add</label>`,
-		`placeholder="Search cards to add to Main"`,
+		`placeholder="Add to Main"`,
 		`class="mt-deck-editor__decklist-toolbar"`,
 		`class="mt-deck-editor__board-meta"`,
 		`id="deck-undo"`,

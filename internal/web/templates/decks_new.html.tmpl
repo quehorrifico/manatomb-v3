@@ -83,11 +83,11 @@
     {{ else }}
       <div class="mt-builder-start" data-builder-start>
         <header class="mt-builder-start__heading">
-          <h1>How do you want to start?</h1>
+          <h1>Build a Deck</h1>
           {{ if .CurrentUser }}
-            <p>Choose a starting point, then shape and save the deck from one shared workspace.</p>
+            <p>Choose a format. Your new deck saves to My Decks.</p>
           {{ else }}
-            <p>Build and playtest without an account. Your draft stays saved on this device until you sign in. Support for more formats coming soon.</p>
+            <p>Build and playtest without an account. Your draft stays in this browser.</p>
           {{ end }}
         </header>
 
@@ -107,17 +107,17 @@
         <section class="mt-builder-start__choices" aria-label="Start a new deck">
           <a href="/decks/new/commander/" class="mt-builder-start__choice">
             <h2 class="mt-builder-start__choice-title">Commander</h2>
-            <span class="mt-builder-start__choice-copy">100 card, singleton, multiplayer format where you build around your chosen "Commander" and use only cards in its color identity</span>
+            <span class="mt-builder-start__choice-copy">Build a 100-card singleton deck in your commander’s colors.</span>
           </a>
 
           <a href="/decks/new/workbench?format=Standard&amp;reset=1" class="mt-builder-start__choice">
             <h2 class="mt-builder-start__choice-title">Standard</h2>
-            <span class="mt-builder-start__choice-copy">60 card, rotating format using cards from recent sets</span>
+            <span class="mt-builder-start__choice-copy">Build with at least 60 cards from recent sets.</span>
           </a>
 
           <a href="/decks/new/sandbox" class="mt-builder-start__choice">
             <h2 class="mt-builder-start__choice-title">Sandbox</h2>
-            <span class="mt-builder-start__choice-copy">No format restrictions</span>
+            <span class="mt-builder-start__choice-copy">Try any cards without format restrictions.</span>
           </a>
         </section>
 
@@ -127,7 +127,7 @@
              aria-labelledby="builder-import-title"
              aria-describedby="builder-import-copy">
             <h2 id="builder-import-title">Already have a decklist?</h2>
-            <p id="builder-import-copy">Upload or paste an existing deck list and continue working on it.</p>
+            <p id="builder-import-copy">Paste a list or upload a TXT or CSV file.</p>
           </a>
         </div>
       </div>

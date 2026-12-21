@@ -37,7 +37,8 @@ body[data-page="guess-card"] .mt-btn:hover {
 .mt-guess-game__heading h1 {
   margin: 0;
   color: var(--mt-text);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 760;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -393,7 +394,7 @@ body[data-page="guess-card"] .mt-btn:hover {
 .mt-guess-game__turn {
   margin-top: 0.25rem;
   color: var(--mt-text-muted);
-  font-family: var(--mt-font-mono);
+  font-family: var(--mt-font-sans);
   font-size: 0.62rem;
   font-weight: 720;
   line-height: 1;
@@ -566,7 +567,7 @@ body[data-page="guess-card"] .mt-btn:hover {
   justify-content: flex-start;
   gap: 0.45rem;
   border: 1px solid var(--mt-border-control);
-  border-radius: 0.55rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
   padding: 0.48rem 0.58rem;
   color: var(--mt-text-soft);
@@ -831,7 +832,8 @@ body[data-page="guess-card"] .mt-btn:hover {
   }
 
   .mt-guess-game__heading h1 {
-    font-size: clamp(1.9rem, 9vw, 2.5rem);
+    font-family: var(--mt-font-display);
+    font-size: var(--mt-page-title);
   }
 
   .mt-guess-game__help-button {

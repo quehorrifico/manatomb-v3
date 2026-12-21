@@ -19,7 +19,8 @@
 .mt-static-title {
   margin: 0;
   color: var(--mt-text);
-  font-size: clamp(2.15rem, 6vw, 3.65rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 740;
   letter-spacing: -0.045em;
   line-height: 1.02;
@@ -185,7 +186,8 @@
 }
 
 .mt-static-message .mt-static-title {
-  font-size: clamp(2rem, 7vw, 3.4rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
 }
 
 .mt-static-message .mt-static-lede {

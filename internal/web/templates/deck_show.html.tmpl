@@ -164,7 +164,7 @@
                      name="card_name"
                      required
                      autocomplete="off"
-                     placeholder="Search cards to add to Main"
+                     placeholder="Add to Main"
                      class="mt-control"
                      role="combobox"
                      aria-autocomplete="list"
@@ -250,12 +250,12 @@
             {{ if $isGuest }}
               <button type="button"
                       id="deck-analysis-playtest"
-                      class="mt-btn mt-btn--secondary mt-btn--sm"
+                      class="mt-btn mt-btn--primary mt-btn--sm"
                       data-deck-playtest>Playtest</button>
             {{ else }}
               <a href="/decks/playtest/{{ $d.ID }}"
                  id="deck-analysis-playtest"
-                 class="mt-btn mt-btn--secondary mt-btn--sm"
+                 class="mt-btn mt-btn--primary mt-btn--sm"
                  data-deck-playtest>Playtest</a>
             {{ end }}
           </div>
@@ -566,7 +566,6 @@
 
   <dialog id="deck-bulk-dialog" class="mt-deck-transfer-dialog" aria-labelledby="deck-bulk-title">
     <form method="dialog" class="mt-deck-transfer-dialog__close"><button class="mt-btn mt-btn--secondary mt-btn--sm" aria-label="Close bulk add">×</button></form>
-    <p class="mt-kicker">Build faster</p>
     <h2 id="deck-bulk-title">Bulk add cards</h2>
     <p>Paste a decklist or choose a text or CSV file. Quantities, set codes, collector numbers, and board sections are supported. Existing cards keep their selected printing.</p>
     <label class="mt-deck-transfer-dialog__field">Add mainboard entries to

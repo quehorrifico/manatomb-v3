@@ -1,7 +1,7 @@
 .mt-card-page {
   width: min(100%, 72rem);
   margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 1.5rem) 2rem;
+  padding: .75rem var(--mt-space) 2rem;
 }
 
 .mt-card-status {
@@ -321,7 +321,7 @@
   min-width: 12rem;
   overflow: hidden;
   border: 1px solid var(--mt-border);
-  border-radius: 0.55rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface-strong);
   box-shadow: var(--mt-shadow-popover);
 }
@@ -391,9 +391,9 @@
 }
 
 .mt-card-primary-head h1 {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0;
+  font: 700 var(--mt-page-title)/1.1 var(--mt-font-display);
+  letter-spacing: -.03em;
+  overflow-wrap: anywhere;
 }
 
 .mt-card-primary-mana {
@@ -572,7 +572,7 @@
 
 .mt-card-id {
   overflow-wrap: anywhere;
-  font-family: var(--mt-font-mono);
+  font-family: var(--mt-font-sans);
   font-size: 0.72rem !important;
 }
 
@@ -615,7 +615,7 @@
   align-items: stretch;
   overflow: hidden;
   border: 1px solid var(--mt-border-control);
-  border-radius: 0.68rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface-strong);
   color: var(--mt-text);
 }
@@ -701,7 +701,7 @@
   overflow: hidden;
   aspect-ratio: 63 / 88;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.55rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
 }
 
@@ -796,7 +796,7 @@
 }
 
 .mt-printing-tile:focus-visible {
-  border-radius: 0.6rem;
+  border-radius: var(--mt-radius);
   outline: 2px solid var(--mt-focus);
   outline-offset: 3px;
 }
@@ -822,6 +822,8 @@ body[data-page="card-show"] .mt-btn:hover {
     gap: 2rem;
   }
 
+  .mt-card-primary-head { flex-direction: column; }
+
   .mt-card-actions {
     justify-content: flex-start;
   }
@@ -845,16 +847,15 @@ body[data-page="card-show"] .mt-btn:hover {
 
 @media (max-width: 699px) {
   .mt-card-page {
-    padding-top: 1.25rem;
+    padding-top: 0;
   }
 
   .mt-card-hero {
-    grid-template-columns: 1fr;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .mt-card-primary-head {
-    flex-direction: column;
-  }
+  .mt-card-action-stack { width: 100%; }
 
   .mt-card-actions {
     width: 100%;
@@ -878,7 +879,7 @@ body[data-page="card-show"] .mt-btn:hover {
   }
 
   .mt-card-visual {
-    width: min(100%, 20rem);
+    width: min(100%, 15rem, 34svh);
     margin: 0 auto;
   }
 
