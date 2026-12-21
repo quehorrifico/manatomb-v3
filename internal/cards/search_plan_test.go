@@ -29,6 +29,9 @@ func TestBuildCardSearchSourcePlanUsesDefaultPrintingForOracleFilters(t *testing
 	if strings.Contains(plan.SelectSQL, "JOIN LATERAL") {
 		t.Fatalf("default search plan unexpectedly contains lateral printing selection: %q", plan.SelectSQL)
 	}
+	if plan.CountFromSQL != "FROM oracle_cards oc" || plan.CountFilterSQL != "" {
+		t.Fatalf("oracle-only count should not join printings: %#v", plan)
+	}
 }
 
 func TestBuildCardSearchSourcePlanSelectsDeterministicMatchingPrinting(t *testing.T) {
@@ -67,6 +70,21 @@ func TestBuildCardSearchSourcePlanSelectsDeterministicMatchingPrinting(t *testin
 		if !strings.Contains(plan.SelectSQL, snippet) {
 			t.Fatalf("matching-printing search plan missing %q in %q", snippet, plan.SelectSQL)
 		}
+	}
+	for _, snippet := range []string{
+		"EXISTS (", "cp_match.oracle_id = oc.oracle_id",
+		matchingPrintingPriceSQL("cp_match") + " >= $1",
+		matchingPrintingPriceSQL("cp_match") + " <= $2",
+		"lower(COALESCE(cp_match.rarity, '')) = ANY($3::text[])",
+		"cp_match.set_code ILIKE '%' || $4 || '%'",
+		"cp_match.artist ILIKE '%' || $5 || '%'",
+	} {
+		if !strings.Contains(plan.CountFilterSQL, snippet) {
+			t.Fatalf("count plan missing %q in %q", snippet, plan.CountFilterSQL)
+		}
+	}
+	if plan.CountFromSQL != "FROM oracle_cards oc" || strings.Contains(plan.CountFilterSQL, "ORDER BY") {
+		t.Fatalf("count plan should use an existence check instead of selecting a printing: %#v", plan)
 	}
 	if !strings.Contains(plan.FilterSQL, "oc.type_line ~* $6") {
 		t.Fatalf("oracle filter placeholders did not follow printing filters: %q", plan.FilterSQL)

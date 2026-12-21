@@ -10,6 +10,7 @@ import (
 type cardSearchSourcePlan struct {
 	SelectSQL         string
 	CountFromSQL      string
+	CountFilterSQL    string
 	FilterSQL         string
 	Args              []any
 	MatchingPrintings bool
@@ -120,13 +121,6 @@ func buildMatchingPrintingFilters(params CardSearchParams, alias string, startAr
 	return " AND " + strings.Join(clauses, " AND "), args
 }
 
-func defaultCardSearchFromSQL() string {
-	return `
-		FROM oracle_cards oc
-		LEFT JOIN card_prints cp ON cp.scryfall_id = oc.default_print_id
-	`
-}
-
 func matchingPrintingCardSearchFromSQL(printingFilterSQL string) string {
 	return `
 		FROM oracle_cards oc
@@ -191,7 +185,7 @@ func buildCardSearchSourcePlan(params CardSearchParams, startArg int) cardSearch
 		filterSQL, args := buildCardSearchFilters(params, startArg)
 		return cardSearchSourcePlan{
 			SelectSQL:    canonicalCardSelectSQL(),
-			CountFromSQL: defaultCardSearchFromSQL(),
+			CountFromSQL: "FROM oracle_cards oc",
 			FilterSQL:    filterSQL,
 			Args:         args,
 		}
@@ -203,8 +197,14 @@ func buildCardSearchSourcePlan(params CardSearchParams, startArg int) cardSearch
 	fromSQL := matchingPrintingCardSearchFromSQL(printingFilterSQL)
 
 	return cardSearchSourcePlan{
-		SelectSQL:         matchingPrintingCardSearchSelectSQL(fromSQL),
-		CountFromSQL:      fromSQL,
+		SelectSQL: matchingPrintingCardSearchSelectSQL(fromSQL),
+		// Counting only needs to know whether at least one printing matches.
+		// Avoid choosing/sorting a representative printing for every oracle card.
+		CountFromSQL: "FROM oracle_cards oc",
+		CountFilterSQL: ` AND EXISTS (
+			SELECT 1 FROM card_prints cp_match
+			WHERE cp_match.oracle_id = oc.oracle_id` + printingFilterSQL + `
+		)`,
 		FilterSQL:         oracleFilterSQL,
 		Args:              append(printingArgs, oracleArgs...),
 		MatchingPrintings: true,

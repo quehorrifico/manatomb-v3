@@ -54,6 +54,8 @@
         var activeIndex = -1;
         var items = [];
         var requestToken = 0;
+        var requestController = null;
+        var suggestionTimer = 0;
         var commanderOnly = input.getAttribute('data-card-autocomplete-commander-only') === 'true';
         var submitOnSelect = input.getAttribute('data-card-autocomplete-submit') !== 'false';
         var oracleIDInput = root.querySelector('[data-card-autocomplete-oracle-id]');
@@ -63,6 +65,15 @@
         }
 
         function closeSuggestions() {
+          if (suggestionTimer) {
+            window.clearTimeout(suggestionTimer);
+            suggestionTimer = 0;
+          }
+          if (requestController) {
+            requestController.abort();
+            requestController = null;
+          }
+          requestToken++;
           menu.innerHTML = '';
           menu.classList.add('hidden');
           input.setAttribute('aria-expanded', 'false');
@@ -80,7 +91,6 @@
           }
           closeSuggestions();
           if (!submitOnSelect) {
-            requestToken++;
             input.dispatchEvent(new CustomEvent('card-autocomplete-selected', {
               bubbles: true,
               detail: result
@@ -159,6 +169,7 @@
           }
 
           var token = ++requestToken;
+          requestController = typeof window.AbortController === 'function' ? new window.AbortController() : null;
           var endpoint = '/cards/autocomplete?q=' + encodeURIComponent(query) + '&limit=' + encodeURIComponent(String(limit));
           if (commanderOnly) {
             endpoint += '&commander_only=true';
@@ -167,28 +178,41 @@
           try {
             var res = await fetch(endpoint, {
               method: 'GET',
-              credentials: 'same-origin'
+              credentials: 'same-origin',
+              signal: requestController ? requestController.signal : undefined
             });
+            if (token !== requestToken) return;
             if (!res.ok) {
               closeSuggestions();
               return;
             }
             var data = await res.json();
             if (token !== requestToken) return;
+            requestController = null;
             renderSuggestions(data && Array.isArray(data.results) ? data.results : []);
           } catch (error) {
             if (token !== requestToken) return;
+            requestController = null;
             closeSuggestions();
           }
         }
 
+        function scheduleSuggestions() {
+          closeSuggestions();
+          if (String(input.value || '').trim().length < 2) return;
+          suggestionTimer = window.setTimeout(function () {
+            suggestionTimer = 0;
+            fetchSuggestions();
+          }, 150);
+        }
+
         input.addEventListener('input', function () {
           if (oracleIDInput) oracleIDInput.value = '';
-          fetchSuggestions();
+          scheduleSuggestions();
         });
         input.addEventListener('focus', function () {
           if (String(input.value || '').trim().length >= 2) {
-            fetchSuggestions();
+            scheduleSuggestions();
           }
         });
         input.addEventListener('keydown', function (event) {
