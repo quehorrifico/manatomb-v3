@@ -159,6 +159,7 @@ func registerDeckRoutes(mux *http.ServeMux, app *web.App) {
 	registerMethodRoutes(mux, []methodRoute{
 		{pattern: "/decks/new", get: app.HandleDeckNewShow, post: app.HandleDeckNewPost},
 		{pattern: "/decks/new/commander", get: app.HandleDeckNewCommanderRedirect, post: app.HandleDeckCommanderSelect},
+		{pattern: "/decks/like", post: app.HandlePublicDeckLikePost},
 		{pattern: "/decks/new/commander/more", get: app.HandleDeckNewCommanderMore},
 		{pattern: "/decks/new/commander/create", post: app.HandleDeckCommanderSelect},
 		{pattern: "/decks/import", get: app.HandleDeckImportShow, post: app.HandleDeckImportText},

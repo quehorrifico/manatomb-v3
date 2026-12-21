@@ -10,6 +10,7 @@ import (
 )
 
 type Deck struct {
+	Engagement       Engagement
 	ID               int64
 	UserID           int64
 	Name             string
@@ -1133,6 +1134,7 @@ func EnsureDeckTables(ctx context.Context, db *sql.DB) error {
 	}
 
 	for _, stmt := range []string{
+		engagementSchema,
 		`ALTER TABLE decks ADD COLUMN IF NOT EXISTS description TEXT NOT NULL DEFAULT ''`,
 		`ALTER TABLE decks ADD COLUMN IF NOT EXISTS tags TEXT NOT NULL DEFAULT ''`,
 		`ALTER TABLE decks ADD COLUMN IF NOT EXISTS format TEXT`,

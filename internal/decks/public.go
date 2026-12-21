@@ -76,6 +76,8 @@ func NormalizePublicDeckColorMode(raw string) string {
 
 func NormalizePublicDeckSort(raw string) string {
 	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "likes", "views", "forks":
+		return strings.ToLower(strings.TrimSpace(raw))
 	case "updated":
 		return "updated"
 	case "name":
@@ -122,10 +124,14 @@ func ListPublicDecks(ctx context.Context, db *sql.DB, filters PublicDeckFilters)
 	limit := normalizedPublicDeckLimit(filters.Limit)
 	out := make([]Deck, 0, limit)
 	for rows.Next() {
-		d, err := scanDeck(rows.Scan)
+		var counts Engagement
+		d, err := scanDeck(func(dest ...any) error {
+			return rows.Scan(append(dest, &counts.Likes, &counts.Views, &counts.Forks)...)
+		})
 		if err != nil {
 			return nil, err
 		}
+		d.Engagement = counts
 		out = append(out, *d)
 	}
 	return out, rows.Err()
@@ -150,7 +156,9 @@ func normalizedPublicDeckOffset(raw int) int {
 }
 
 func publicDeckOrderBySQL(raw string) string {
-	switch NormalizePublicDeckSort(raw) {
+	switch mode := NormalizePublicDeckSort(raw); mode {
+	case "likes", "views", "forks":
+		return mode + " DESC, d.published_at DESC NULLS LAST, d.id DESC"
 	case "updated":
 		return "d.updated_at DESC, d.id DESC"
 	case "name":
@@ -236,7 +244,10 @@ func buildPublicDeckListQuery(filters PublicDeckFilters) (string, []any) {
 			d.published_at,
 			COALESCE(d.power_bracket, ''),
 			d.created_at,
-			d.updated_at
+			d.updated_at,
+			(SELECT count(*) FROM public_deck_engagement WHERE deck_id=d.id AND kind='like') AS likes,
+			(SELECT count(*) FROM public_deck_engagement WHERE deck_id=d.id AND kind='view') AS views,
+			(SELECT count(*) FROM public_deck_engagement WHERE deck_id=d.id AND kind='fork') AS forks
 		FROM decks d
 		LEFT JOIN oracle_cards oc
 		  ON oc.name_search = normalize_card_name(COALESCE(d.commander_name, ''))
@@ -350,7 +361,7 @@ func ForkDeckToUser(ctx context.Context, db *sql.DB, publicSlug string, userID i
 			updated_at
 		FROM decks
 		WHERE is_public = TRUE
-		  AND public_slug = $1
+		  AND public_slug = $1 FOR SHARE
 	`, NormalizePublicSlug(publicSlug)).Scan)
 	if err != nil {
 		return nil, err
@@ -383,6 +394,9 @@ func ForkDeckToUser(ctx context.Context, db *sql.DB, publicSlug string, userID i
 		return nil, err
 	}
 
+	if _, err := tx.ExecContext(ctx, addSignal, source.ID, userID, "fork"); err != nil {
+		return nil, err
+	}
 	if err := tx.Commit(); err != nil {
 		return nil, err
 	}

@@ -57,6 +57,7 @@
         <p class="mt-deck-tile__description">{{ .Description }}</p>
       {{ end }}
 
+      {{ with .Engagement }}<p class="mt-deck-tile__commander">{{ template "deck_engagement" . }}</p>{{ end }}
       {{ if or .Tags .PublishedLabel }}
         <div class="mt-deck-tile__footer">
           {{ if .Tags }}
@@ -75,3 +76,7 @@
     </div>
   </article>
 {{ end }}
+
+{{ define "deck_engagement" -}}
+  <span title="Counts unique signed-in accounts, excluding the deck owner">{{ .Likes }} like{{ if ne .Likes 1 }}s{{ end }} · {{ .Views }} view{{ if ne .Views 1 }}s{{ end }} · {{ .Forks }} fork{{ if ne .Forks 1 }}s{{ end }}</span>
+{{- end }}

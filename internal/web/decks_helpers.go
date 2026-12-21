@@ -17,6 +17,7 @@ import (
 // deckListItem is a lightweight view model for rendering the "My Decks" page.
 // It includes the core deck fields plus an optional CommanderImageURI for UI use.
 type deckListItem struct {
+	Engagement          *decks.Engagement
 	ID                  int64
 	DeckPath            string
 	OwnerID             int64
@@ -73,6 +74,7 @@ type deckNewPageData struct {
 }
 
 type publicDeckPageData struct {
+	Liked                   bool
 	Deck                    *decks.Deck
 	DeckCards               []decks.DeckCard
 	SideboardDeckCards      []decks.DeckCard
