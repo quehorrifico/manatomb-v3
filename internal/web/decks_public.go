@@ -377,6 +377,7 @@ func (a *App) HandlePublicDecks(w http.ResponseWriter, r *http.Request) {
 
 	for _, d := range publicDecks {
 		item := deckListItem{
+			Engagement:    &d.Engagement,
 			ID:            d.ID,
 			OwnerID:       d.UserID,
 			Name:          d.Name,
@@ -538,12 +539,24 @@ func (a *App) HandlePublicDeckShow(w http.ResponseWriter, r *http.Request) {
 		rand.New(rand.NewSource(time.Now().UnixNano())),
 	)
 
+	var viewerID int64
+	if user != nil {
+		viewerID = user.ID
+	}
+	recordView := r.Method == http.MethodGet && viewerID != d.UserID && r.Header.Get("Sec-Purpose") != "prefetch"
+	counts, liked, err := decks.PublicEngagement(r.Context(), a.DB, d.ID, viewerID, recordView)
+	if err != nil {
+		a.RenderServerError(w, r, err)
+		return
+	}
+	d.Engagement = counts
 	data := TemplateData{
 		CurrentUser: user,
 		Flash:       flash,
 		Meta:        buildPublicDeckShareMeta(a.PublicBaseURL, d, commanderCard),
 		WideLayout:  true,
 		Data: publicDeckPageData{
+			Liked:                   liked,
 			Deck:                    d,
 			DeckCards:               deckCards,
 			SideboardDeckCards:      sideboardDeckCards,
@@ -641,4 +654,28 @@ func (a *App) HandlePublicDeckForkPost(w http.ResponseWriter, r *http.Request) {
 
 	setFlash(w, "Deck copied to your account.")
 	http.Redirect(w, r, "/decks/"+strconv.FormatInt(forked.ID, 10), http.StatusSeeOther)
+}
+
+func (a *App) HandlePublicDeckLikePost(w http.ResponseWriter, r *http.Request) {
+	user := CurrentUser(r)
+	if user == nil {
+		http.Error(w, "Sign in to like decks", http.StatusUnauthorized)
+		return
+	}
+	slug := decks.NormalizePublicSlug(r.PostFormValue("slug"))
+	state := r.PostFormValue("liked")
+	if slug == "" || (state != "true" && state != "false") {
+		http.Error(w, "Invalid like request", http.StatusBadRequest)
+		return
+	}
+	err := decks.SetPublicLike(r.Context(), a.DB, slug, user.ID, state == "true")
+	if err == sql.ErrNoRows {
+		a.RenderNotFound(w, r)
+		return
+	}
+	if err != nil {
+		a.RenderServerError(w, r, err)
+		return
+	}
+	http.Redirect(w, r, "/decks/public/"+url.PathEscape(slug), http.StatusSeeOther)
 }

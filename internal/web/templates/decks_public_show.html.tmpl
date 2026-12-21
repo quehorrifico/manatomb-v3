@@ -34,6 +34,7 @@
           <h1 id="public-deck-title">{{ $d.Name }}</h1>
 
           <p class="mt-public-showcase__byline">
+            {{ template "deck_engagement" $d.Engagement }}
             {{ if $ctx.Owner }}
               <span>by <a href="{{ userProfilePath $ctx.Owner.ID }}">{{ $ctx.Owner.DisplayName }}</a></span>
             {{ end }}
@@ -46,6 +47,10 @@
               {{ if and .CurrentUser (eq .CurrentUser.ID $d.UserID) }}
                 <a href="/decks/{{ $d.ID }}" class="mt-btn mt-btn--primary mt-btn--sm">Edit Deck</a>
               {{ else if .CurrentUser }}
+                <form method="POST" action="/decks/like">
+                  <input type="hidden" name="slug" value="{{ $d.PublicSlug }}">
+                  <button type="submit" class="mt-btn mt-btn--secondary mt-btn--sm" name="liked" value="{{ not $ctx.Liked }}">{{ if $ctx.Liked }}Unlike{{ else }}Like{{ end }}</button>
+                </form>
                 <form method="POST" action="/decks/public/fork">
                   <input type="hidden" name="slug" value="{{ $d.PublicSlug }}">
                   <button type="submit" class="mt-btn mt-btn--primary mt-btn--sm">Copy to My Decks</button>

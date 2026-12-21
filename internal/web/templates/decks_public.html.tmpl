@@ -265,6 +265,9 @@
                   aria-describedby="public-decks-sort-hint"
                   data-public-decks-sort>
             <option value="recent" {{ if eq $ctx.Sort "recent" }}selected{{ end }}>Newest published</option>
+            <option value="likes" {{ if eq $ctx.Sort "likes" }}selected{{ end }}>Most liked</option>
+            <option value="views" {{ if eq $ctx.Sort "views" }}selected{{ end }}>Most viewed</option>
+            <option value="forks" {{ if eq $ctx.Sort "forks" }}selected{{ end }}>Most forked</option>
             <option value="updated" {{ if eq $ctx.Sort "updated" }}selected{{ end }}>Recently updated</option>
             <option value="name" {{ if eq $ctx.Sort "name" }}selected{{ end }}>Deck name (A–Z)</option>
             <option value="commander" {{ if eq $ctx.Sort "commander" }}selected{{ end }}>Commander (A–Z)</option>
