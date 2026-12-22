@@ -6,19 +6,27 @@
         <svg class="mt-brand-mark" viewBox="220 240 814 814" aria-hidden="true"><use href="{{ assetURL "manatomb-square-logo.svg" }}#mark"/></svg>
         ManaTomb
       </h1>
+      <nav aria-label="Account">
+        {{ if .CurrentUser }}
+          <a href="/decks" class="mt-home-action">My Decks</a>
+          <a href="{{ userProfilePath .CurrentUser.ID }}" class="mt-home-action">Profile</a>
+        {{ else }}
+          <a href="/login" class="mt-home-action">Sign in</a>
+        {{ end }}
+      </nav>
     </div>
     <div class="mt-home-catalog">
       <form action="/cards" method="GET">
         <input type="hidden" name="sort" value="relevance">
         <input type="hidden" name="sort_dir" value="desc">
-        <label for="home-card-search" class="sr-only">Search for a Magic card</label>
+        <label for="home-card-search" class="mt-home-label">Find a card</label>
         <div class="mt-home-search-shell">
           <div class="relative flex min-w-0 flex-1" data-card-autocomplete-root>
             <input
               id="home-card-search"
               name="q"
               type="search"
-              placeholder="Search Magic cards"
+              placeholder="Search by card name"
               class="mt-control flex-1 mt-home-search-input"
               autocomplete="off"
               autofocus
@@ -32,39 +40,50 @@
               class="mt-autocomplete-menu hidden absolute left-0 right-0 top-[calc(100%+0.35rem)]"
               role="listbox"></div>
           </div>
-          <a href="/cards/random" class="mt-home-search-random">Random Card</a>
+          <button type="submit" class="mt-home-submit" aria-label="Search cards">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          </button>
         </div>
-        <button type="submit" class="sr-only">Search cards</button>
       </form>
 
-      <nav class="mt-home-links" aria-label="Cards and decks">
-        <a href="/decks/new" class="mt-btn mt-btn--primary mt-home-action">Build a Deck</a>
-        <a href="/decks/public" class="mt-home-action">Browse Decks</a>
-        <a href="/cards/search" class="mt-home-action">Advanced Search</a>
-        {{ if .CurrentUser }}
-          <a href="/decks" class="mt-home-action">My Decks</a>
-          <a href="{{ userProfilePath .CurrentUser.ID }}" class="mt-home-action">Profile</a>
-        {{ else }}
-          <a href="/login" class="mt-home-action">Sign In/Sign Up</a>
-        {{ end }}
-      </nav>
+      <div class="mt-home-tools">
+        <a href="/cards/search">Advanced Search</a>
+        <a href="/cards/random">Random Card</a>
+        <a href="/decks/public">Browse Decks</a>
+      </div>
     </div>
-
-    <section class="mt-home-games" aria-labelledby="home-games-title">
-      <h2 id="home-games-title">Play</h2>
-      {{ template "game_links" . }}
-    </section>
+    {{ template "resume_draft" . }}
+    {{ template "deck_paths" . }}
+    {{ template "game_links" . }}
   </section>
   {{ template "layout_footer" . }}
 {{ end }}
 
-{{ define "game_links" }}
-  <div class="mt-home-list">
-    <a href="/cpu">
+{{ define "deck_paths" }}
+  <nav class="mt-home-links" aria-label="Decks and playtesting">
+    <section>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="6" width="16" height="23" rx="2"/><path d="M8 25 3 6l13-3M20 13v9m-4.5-4.5h9"/></svg>
+      <h2><a href="/decks/new">Build a Deck</a></h2>
+      <p>Start with a commander, build for Standard, or try any cards in Sandbox.</p>
+      <a href="/decks/import">Import a decklist</a>
+    </section>
+    <section>
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4l5 1 15 16-4 4L5 9zM17 28l11-11m-5 6 6 6M19 10l5-5 5-1-1 5-5 5M4 17l11 11m-6-5-6 6m5-8 4-4"/></svg>
-      <strong id="home-playtest-title">Playtest</strong>
-      <span>Play Commander against the CPU. For solo play, open Playtest in your deck.</span>
-    </a>
+      <h2 id="home-playtest-title"><a href="{{ if .CurrentUser }}/decks{{ else }}/extras{{ end }}">Playtest</a></h2>
+      {{ if .CurrentUser }}
+        <p>Choose Playtest on a saved deck to draw an opening hand.</p>
+      {{ else }}
+        <p>Build or resume a deck, then choose Playtest. No account needed.</p>
+      {{ end }}
+      <a href="/cpu">Play against the CPU</a>
+    </section>
+  </nav>
+{{ end }}
+
+{{ define "game_links" }}
+  <section class="mt-home-games" aria-labelledby="home-games-title">
+    <h2 id="home-games-title">Games</h2>
+    <div class="mt-home-list">
     <a href="/games/guess-card">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="26" rx="2"/><path d="M12 12a4 4 0 1 1 6 3.5Q16 17 16 19m0 4v.2"/></svg>
       <strong>Guess the Card, Win the Card</strong>
@@ -80,5 +99,16 @@
       <strong>Pack Crack</strong>
       <span>Pick a set and open a simulated booster.</span>
     </a>
+    </div>
+  </section>
+{{ end }}
+
+{{ define "resume_draft" }}
+  <div class="mt-home-resume" data-builder-resume-block hidden>
+    <a href="/decks/new/workbench" data-builder-resume data-builder-resume-link>
+      <span data-builder-resume-title>Resume your draft</span>
+      <span aria-hidden="true">→</span>
+    </a>
   </div>
+  {{ template "resume_draft_script" . }}
 {{ end }}

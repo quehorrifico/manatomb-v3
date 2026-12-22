@@ -73,6 +73,9 @@
           {{ end }}
         </div>
       {{ end }}
+      {{ if and .DeckPath (not .ProfileTile) }}
+        <a class="mt-deck-tile__playtest" href="/decks/playtest/{{ .ID }}" aria-label="Playtest {{ .Name }}">Playtest</a>
+      {{ end }}
     </div>
   </article>
 {{ end }}

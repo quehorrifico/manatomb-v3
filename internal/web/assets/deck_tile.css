@@ -210,3 +210,17 @@
     height: 1rem;
   }
 }
+
+.mt-deck-tile__playtest {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  margin-top: auto;
+  align-self: start;
+  padding: .65rem .6rem;
+  margin-left: -.6rem;
+  font-size: var(--mt-ui);
+  color: var(--mt-accent-text);
+  font-weight: 650;
+}
+.mt-deck-tile__playtest:hover { text-decoration: underline; }

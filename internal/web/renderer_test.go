@@ -293,6 +293,7 @@ func TestDeckListTemplateUsesFlatThemeAwareLibraryAndMobileMenu(t *testing.T) {
 		`Bracket:</span> 3 - Upgraded`,
 		`href="/decks/new"`,
 		`Build New Deck`,
+		`href="/decks/playtest/1"`,
 	} {
 		if !strings.Contains(body, needle) {
 			t.Fatalf("decks_list template missing %q: %s", needle, body)
@@ -552,8 +553,8 @@ func TestGuestHomeHandlerIsSearchFirst(t *testing.T) {
 		`href="/games/guess-card"`,
 		`href="/games/spellify"`,
 		`href="/games/pack-opening"`,
-		`href="/decks/new" class="mt-btn mt-btn--primary mt-home-action">Build a Deck</a>`,
-		`href="/cards/random" class="mt-home-search-random">Random Card</a>`,
+		`href="/decks/new">Build a Deck</a>`,
+		`href="/cards/random">Random Card</a>`,
 		`class="mt-home-list"`,
 		`@media (prefers-reduced-motion: reduce)`,
 		`.mt-home-search-shell:focus-within,`,
@@ -568,10 +569,13 @@ func TestGuestHomeHandlerIsSearchFirst(t *testing.T) {
 	}
 
 	actionNeedles := []string{
-		`href="/decks/new"`,
-		`href="/decks/public"`,
+		`id="home-card-search"`,
 		`href="/cards/search"`,
-		`href="/login"`,
+		`href="/decks/public"`,
+		`href="/decks/new"`,
+		`href="/decks/import"`,
+		`href="/extras">Playtest`,
+		`id="home-games-title"`,
 	}
 	previousActionIndex := -1
 	for _, needle := range actionNeedles {
@@ -581,8 +585,8 @@ func TestGuestHomeHandlerIsSearchFirst(t *testing.T) {
 		}
 		previousActionIndex = actionIndex
 	}
-	if got := strings.Count(body, `mt-home-action"`); got != 4 {
-		t.Fatalf("guest home has %d guest actions, want 4: %s", got, body)
+	if !strings.Contains(body, `data-builder-resume-link`) {
+		t.Fatal("home must offer a way back to the local draft")
 	}
 	if got := strings.Count(body, `href="/cards/random"`); got != 1 {
 		t.Fatalf("guest home has %d Random Card links, want 1: %s", got, body)
@@ -760,7 +764,7 @@ func TestGuestHomeThemeIsScopedAndTokenDriven(t *testing.T) {
 			`border: 1px solid var(--mt-border-control);`,
 			`background: var(--mt-surface-strong);`,
 		},
-		".mt-home-search-random,\n    .mt-site-search-random": {
+		".mt-site-search-random": {
 			`border-left: 1px solid var(--mt-border-strong);`,
 			`border-radius: 0 var(--mt-radius) var(--mt-radius) 0;`,
 			`background: var(--mt-accent-soft);`,
@@ -786,7 +790,7 @@ func TestGuestHomeThemeIsScopedAndTokenDriven(t *testing.T) {
 		}
 	}
 
-	randomRule := renderedCSSRule(t, body, ".mt-home-search-random,\n    .mt-site-search-random")
+	randomRule := renderedCSSRule(t, body, ".mt-site-search-random")
 	for _, forbidden := range []string{`animation:`, `transition:`, `rgb(`, `rgba(`, `#`, `--mt-random-`} {
 		if strings.Contains(randomRule, forbidden) {
 			t.Fatalf("guest Random Card rule contains non-theme or motion value %q: %s", forbidden, randomRule)
@@ -890,8 +894,8 @@ func TestSignedInHomeMatchesGuestHomeWithAccountAction(t *testing.T) {
 		`href="/cpu"`,
 		`class="mt-home-search-shell"`,
 		`class="mt-control flex-1 mt-home-search-input"`,
-		`href="/cards/random" class="mt-home-search-random">Random Card</a>`,
-		`<button type="submit" class="sr-only">Search cards</button>`,
+		`href="/cards/random">Random Card</a>`,
+		`<button type="submit" class="mt-home-submit" aria-label="Search cards">`,
 		`href="/decks/new"`,
 		`href="/decks/public"`,
 		`href="/cards/search"`,
@@ -1012,7 +1016,7 @@ func TestSharedHeaderUsesFlatThemeDrivenAccountSlot(t *testing.T) {
 		`>Build a Deck</a>`,
 		`>Advanced Search</a>`,
 		`>Browse Decks</a>`,
-		`>Playtest &amp; Games</a>`,
+		`>Playtest</a>`,
 		`href="/login" class="mt-btn mt-btn--primary mt-btn--sm mt-site-account-action"`,
 		`Sign In/Sign Up`,
 		`data-site-menu-toggle`,

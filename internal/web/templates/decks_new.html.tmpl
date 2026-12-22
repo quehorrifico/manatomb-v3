@@ -132,6 +132,14 @@
         </div>
       </div>
 
+      {{ template "resume_draft_script" . }}
+    {{ end }}
+  </div>
+
+  {{ template "layout_footer" . }}
+{{ end }}
+
+{{ define "resume_draft_script" }}
       <script>
         (function () {
           var resumeBlock = document.querySelector("[data-builder-resume-block]");
@@ -227,8 +235,4 @@
           resumeBlock.hidden = false;
         })();
       </script>
-    {{ end }}
-  </div>
-
-  {{ template "layout_footer" . }}
 {{ end }}

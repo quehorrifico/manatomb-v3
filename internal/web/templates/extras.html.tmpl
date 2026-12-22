@@ -1,17 +1,21 @@
 {{ define "extras" }}
   {{ template "layout_header" . }}
   <section class="mt-games-page" aria-labelledby="extras-title">
-    <h1 id="extras-title" class="mt-title">Playtest &amp; Games</h1>
-    <div class="mt-games-solo">
-      <div>
-        <h2>Solo playtest</h2>
-        <p>Open a deck and choose Playtest. Try a few hands, then return to the editor to make changes.</p>
-      </div>
-      {{ if .CurrentUser }}
-        <a href="/decks" class="mt-btn mt-btn--primary">My Decks</a>
-      {{ else }}
-        <a href="/decks/new" class="mt-btn mt-btn--primary">Build a Deck</a>
-      {{ end }}
+    <h1 id="extras-title" class="mt-title">Playtest</h1>
+    <p>Draw a hand, try a few turns, then return to your deck to make changes.</p>
+    {{ template "resume_draft" . }}
+    <div class="mt-home-links">
+      <section>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="m13 11 7 5-7 5z"/></svg>
+        <h2>{{ if .CurrentUser }}<a href="/decks">My Decks</a>{{ else }}<a href="/decks/import">Import a decklist</a>{{ end }}</h2>
+        <p>{{ if .CurrentUser }}Choose Playtest on any saved deck.{{ else }}Paste a list, open it in the editor, then choose Playtest.{{ end }}</p>
+        <a href="/decks/new">Build a Deck</a>
+      </section>
+      <section>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4l5 1 15 16-4 4L5 9zM17 28l11-11m-5 6 6 6M19 10l5-5 5-1-1 5-5 5M4 17l11 11m-6-5-6 6m5-8 4-4"/></svg>
+        <h2><a href="/cpu">Play against the CPU</a></h2>
+        <p>Play Commander against Forge with a saved deck or a pasted list. Sign-in required.</p>
+      </section>
     </div>
     {{ template "game_links" . }}
   </section>

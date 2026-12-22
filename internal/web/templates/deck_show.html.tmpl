@@ -59,31 +59,68 @@
           <div class="mt-deck-editor__header-actions">
             <div class="mt-deck-editor__actions" role="group" aria-label="Deck actions">
               {{ if not $isGuest }}
-                <button type="button" id="deck-save" class="mt-btn mt-btn--primary mt-btn--sm">{{ template "deck_action_save_icon" . }}<span>Save deck</span></button>
+                <button type="button" id="deck-save" class="mt-btn mt-btn--secondary mt-btn--sm">{{ template "deck_action_save_icon" . }}<span>Save deck</span></button>
               {{ else if .CurrentUser }}
                 <button type="button" id="guest-save-to-account" class="mt-btn mt-btn--primary mt-btn--sm">{{ template "deck_action_save_icon" . }}<span>Save deck</span></button>
               {{ end }}
-              <button type="button" id="deck-export-open" class="mt-btn mt-btn--secondary mt-btn--sm" aria-haspopup="dialog">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></svg><span>Export deck</span>
-              </button>
-              <button type="button" id="deck-cheapest-printings" class="mt-btn mt-btn--secondary mt-btn--sm" title="Use the lowest priced paper printings with known USD prices"><span aria-hidden="true">$</span><span>Use cheapest printings</span></button>
-              {{ if not $isGuest }}
-                <button type="button" id="deck-sharing-toggle" class="mt-btn mt-btn--secondary mt-btn--sm" title="{{ if $d.IsPublic }}Only you will be able to view this deck{{ else }}Let other players view this deck{{ end }}">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"/></svg><span data-sharing-label>{{ if $d.IsPublic }}Make private{{ else }}Make public{{ end }}</span>
-                </button>
-                <form id="deck-delete-form" method="POST" action="/decks/delete" onsubmit="return confirm('Delete this deck? This cannot be undone.');">
-                  <input type="hidden" name="id" value="{{ $d.ID }}">
-                  <button type="submit" class="mt-btn mt-btn--sm mt-deck-editor__delete-action" title="Permanently delete this deck">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span>Delete deck</span>
-                  </button>
-                </form>
+              {{ if $isGuest }}
+                <button type="button"
+                        id="deck-analysis-playtest"
+                        class="mt-btn mt-btn--primary mt-btn--sm"
+                        data-deck-playtest>Playtest</button>
+              {{ else }}
+                <a href="/decks/playtest/{{ $d.ID }}"
+                   id="deck-analysis-playtest"
+                   class="mt-btn mt-btn--primary mt-btn--sm"
+                   data-deck-playtest>Playtest</a>
               {{ end }}
+              <details class="mt-deck-options">
+                <summary class="mt-btn mt-btn--secondary mt-btn--sm">More</summary>
+                <div class="mt-deck-options__list">
+                  <button type="button" id="deck-export-open" class="mt-btn mt-btn--secondary mt-btn--sm" aria-haspopup="dialog">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></svg><span>Export deck</span>
+                  </button>
+                  <button type="button" id="deck-cheapest-printings" class="mt-btn mt-btn--secondary mt-btn--sm" title="Use the lowest priced paper printings with known USD prices"><span aria-hidden="true">$</span><span>Use cheapest printings</span></button>
+                  {{ if not $isGuest }}
+                    <button type="button" id="deck-sharing-toggle" class="mt-btn mt-btn--secondary mt-btn--sm" title="{{ if $d.IsPublic }}Only you will be able to view this deck{{ else }}Let other players view this deck{{ end }}">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"/></svg><span data-sharing-label>{{ if $d.IsPublic }}Make private{{ else }}Make public{{ end }}</span>
+                    </button>
+                    <form id="deck-delete-form" method="POST" action="/decks/delete" onsubmit="return confirm('Delete this deck? This cannot be undone.');">
+                      <input type="hidden" name="id" value="{{ $d.ID }}">
+                      <button type="submit" class="mt-btn mt-btn--sm mt-deck-editor__delete-action" title="Permanently delete this deck">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span>Delete deck</span>
+                      </button>
+                    </form>
+                  {{ end }}
+                </div>
+              </details>
             </div>
           </div>
         </div>
         <p id="deck-action-status" class="mt-deck-editor__action-status" role="status"></p>
       </div>
     </header>
+
+    <script>
+      (function () {
+        const options = document.querySelector(".mt-deck-options");
+        // Close before a dialog opens so it restores focus to the visible summary.
+        options.addEventListener("click", function (event) {
+          if (!event.target.closest("button")) return;
+          options.open = false;
+          options.querySelector("summary").focus();
+        }, true);
+        document.addEventListener("click", function (event) {
+          if (options.open && !options.contains(event.target)) options.open = false;
+        });
+        options.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && options.open) {
+            options.open = false;
+            options.querySelector("summary").focus();
+          }
+        });
+      })();
+    </script>
 
     <nav class="mt-deck-editor__views" role="tablist" aria-label="Deck workspace">
       <button type="button"
@@ -247,17 +284,6 @@
               </select>
             </label>
             <button type="button" id="deck-analysis-cpu" class="mt-btn mt-btn--secondary mt-btn--sm" hidden>Play vs CPU</button>
-            {{ if $isGuest }}
-              <button type="button"
-                      id="deck-analysis-playtest"
-                      class="mt-btn mt-btn--primary mt-btn--sm"
-                      data-deck-playtest>Playtest</button>
-            {{ else }}
-              <a href="/decks/playtest/{{ $d.ID }}"
-                 id="deck-analysis-playtest"
-                 class="mt-btn mt-btn--primary mt-btn--sm"
-                 data-deck-playtest>Playtest</a>
-            {{ end }}
           </div>
         </div>
 
