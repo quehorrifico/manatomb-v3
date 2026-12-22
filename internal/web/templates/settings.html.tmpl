@@ -5,7 +5,6 @@
   <div class="mt-settings-page">
     <header class="mt-settings-header">
       <h1>Settings</h1>
-      <p>Manage your profile, appearance, and account security.</p>
       {{ if .CurrentUser }}
         <a href="{{ userProfilePath .CurrentUser.ID }}" class="mt-settings-back" aria-label="Back to profile">
           <span aria-hidden="true">←</span> Back to Profile

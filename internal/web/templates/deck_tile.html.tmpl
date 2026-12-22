@@ -24,7 +24,7 @@
              loading="lazy"
              decoding="async">
       {{ else }}
-        <span aria-hidden="true">{{ if .CommanderName }}Commander{{ else }}Deck{{ end }}</span>
+        <svg class="mt-brand-mark" width="36" height="36" viewBox="220 240 814 814" aria-hidden="true"><use href="{{ assetURL "manatomb-square-logo.svg" }}#mark"/></svg>
       {{ end }}
     </div>
 
@@ -72,6 +72,9 @@
             <span class="mt-deck-tile__published">Published {{ .PublishedLabel }}</span>
           {{ end }}
         </div>
+      {{ end }}
+      {{ if and .DeckPath (not .ProfileTile) }}
+        <a class="mt-deck-tile__playtest" href="/decks/playtest/{{ .ID }}" aria-label="Playtest {{ .Name }}">Playtest</a>
       {{ end }}
     </div>
   </article>

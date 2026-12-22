@@ -2,11 +2,11 @@
   position: relative;
   display: grid;
   min-width: 0;
-  min-height: 12.5rem;
+  min-height: 9rem;
   grid-template-columns: 7.25rem minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.5rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
 }
 
@@ -30,11 +30,11 @@
 .mt-deck-tile__media {
   display: grid;
   height: 100%;
-  min-height: 12.5rem;
+  min-height: 9rem;
   place-items: center;
   overflow: hidden;
   border-right: 1px solid var(--mt-border-subtle);
-  background: var(--mt-surface-strong);
+  background: var(--mt-bg);
   color: var(--mt-text-muted);
   font-size: 0.65rem;
   font-weight: 700;
@@ -81,7 +81,7 @@
   margin: 0;
   overflow-wrap: anywhere;
   color: var(--mt-text);
-  font-size: 0.95rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -89,7 +89,7 @@
 .mt-deck-tile__heading p {
   margin: 0.25rem 0 0;
   color: var(--mt-text-muted);
-  font-size: 0.76rem;
+  font-size: var(--mt-caption);
   line-height: 1.4;
 }
 
@@ -119,7 +119,7 @@
 .mt-deck-tile__description {
   margin: 0;
   color: var(--mt-text-muted);
-  font-size: 0.72rem;
+  font-size: var(--mt-caption);
   line-height: 1.42;
 }
 
@@ -171,7 +171,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0.55rem;
-  font-size: 0.68rem;
+  font-size: var(--mt-caption);
   line-height: 1.4;
 }
 
@@ -194,7 +194,7 @@
   flex: 0 0 auto;
   margin-left: auto;
   color: var(--mt-text-muted);
-  font-size: 0.68rem;
+  font-size: var(--mt-caption);
   line-height: 1.4;
   text-align: right;
   white-space: nowrap;
@@ -202,7 +202,7 @@
 
 @media (max-width: 479px) {
   .mt-deck-tile {
-    grid-template-columns: 6.25rem minmax(0, 1fr);
+    grid-template-columns: 5rem minmax(0, 1fr);
   }
 
   .mt-deck-tile__identity img {
@@ -210,3 +210,17 @@
     height: 1rem;
   }
 }
+
+.mt-deck-tile__playtest {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  margin-top: auto;
+  align-self: start;
+  padding: .65rem .6rem;
+  margin-left: -.6rem;
+  font-size: var(--mt-ui);
+  color: var(--mt-accent-text);
+  font-weight: 650;
+}
+.mt-deck-tile__playtest:hover { text-decoration: underline; }

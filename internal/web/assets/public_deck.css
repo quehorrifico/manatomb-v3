@@ -105,7 +105,8 @@
   margin: 0.6rem 0 0;
   overflow-wrap: anywhere;
   color: var(--mt-text);
-  font-size: clamp(2.65rem, 5.2vw, 5rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 760;
   letter-spacing: -0.055em;
   line-height: 0.96;
@@ -176,7 +177,7 @@
   min-height: 2.15rem;
   align-items: stretch;
   border: 1px solid var(--mt-border-control);
-  border-radius: 0.55rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
 }
 
@@ -872,7 +873,7 @@ body[data-page="decks-public-show"] .mt-deck-table__group-row td {
   aspect-ratio: 488 / 680;
   overflow: hidden;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.62rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
   opacity: 0.42;
 }
@@ -900,7 +901,7 @@ body[data-page="decks-public-show"] .mt-deck-table__group-row td {
   aspect-ratio: 488 / 680;
   overflow: hidden;
   border: 0;
-  border-radius: 0.72rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
   padding: 0;
   box-shadow: var(--mt-shadow-card);
@@ -1020,7 +1021,7 @@ body[data-page="decks-public-show"] .mt-deck-table__group-row td {
   justify-content: center;
   gap: 0.45rem;
   border: 1px solid var(--mt-border-control);
-  border-radius: 0.58rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
   color: var(--mt-text-soft);
   font-size: 0.78rem;
@@ -1165,7 +1166,8 @@ body[data-page="decks-public-show"] .mt-btn:hover {
 
   .mt-public-showcase h1 {
     max-width: none;
-    font-size: clamp(2.3rem, 12vw, 3.7rem);
+    font-family: var(--mt-font-display);
+    font-size: var(--mt-page-title);
   }
 
   .mt-public-showcase__commander {

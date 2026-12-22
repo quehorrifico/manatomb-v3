@@ -43,7 +43,8 @@ body[data-page="spellify"] .mt-btn:hover {
 .mt-tombscript__heading h1 {
   margin: 0.25rem 0 0;
   color: var(--mt-text);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 760;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -163,7 +164,7 @@ body[data-page="spellify"] .mt-btn:hover {
   justify-content: flex-end;
   gap: 0.24rem;
   color: var(--mt-text-muted);
-  font-family: var(--mt-font-mono);
+  font-family: var(--mt-font-sans);
   font-size: 1rem;
 }
 
@@ -186,8 +187,9 @@ body[data-page="spellify"] .mt-btn:hover {
   margin: 0;
   overflow-wrap: anywhere;
   color: var(--mt-text);
-  font-family: var(--mt-font-mono);
-  font-size: clamp(1.65rem, 4vw, 2.7rem);
+  font-family: var(--mt-font-sans);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 720;
   letter-spacing: 0.08em;
   line-height: 1.25;
@@ -219,7 +221,7 @@ body[data-page="spellify"] .mt-btn:hover {
   margin: 0.45rem 0 0;
   overflow-wrap: anywhere;
   color: var(--mt-text-soft);
-  font-family: var(--mt-font-mono);
+  font-family: var(--mt-font-sans);
   font-size: 0.82rem;
   letter-spacing: 0.025em;
   line-height: 1.7;
@@ -436,7 +438,7 @@ body[data-page="spellify"] .mt-btn:hover {
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   border: 1px solid var(--mt-border-control);
-  border-radius: 0.9rem;
+  border-radius: var(--mt-radius-panel);
   background: var(--mt-surface);
   padding: clamp(1.25rem, 4vw, 2rem);
   box-shadow: var(--mt-shadow-popover);
@@ -538,7 +540,7 @@ body[data-page="spellify"] .mt-btn:hover {
   align-items: end;
   gap: 0.55rem 0.85rem;
   margin: 1.35rem 0;
-  font-family: var(--mt-font-mono);
+  font-family: var(--mt-font-sans);
 }
 
 .mt-tombscript-guess-modal__history {

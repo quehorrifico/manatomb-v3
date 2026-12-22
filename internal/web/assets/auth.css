@@ -36,7 +36,8 @@ body[data-page="login"] .mt-auth-copy {
 .mt-auth-title {
   margin: 0;
   color: var(--mt-text);
-  font-size: clamp(2rem, 7vw, 2.65rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
@@ -63,7 +64,7 @@ body[data-page="login"] .mt-auth-copy {
 
 .mt-auth-page .mt-field-label {
   color: var(--mt-text-soft);
-  font-size: 0.75rem;
+  font-size: var(--mt-caption);
   letter-spacing: 0.06em;
 }
 
@@ -83,7 +84,7 @@ body[data-page="login"] .mt-auth-copy {
 .mt-auth-switch,
 .mt-auth-fine-print {
   color: var(--mt-text-muted);
-  font-size: 0.78rem;
+  font-size: var(--mt-caption);
   line-height: 1.55;
 }
 
@@ -112,7 +113,7 @@ body[data-page="login"] .mt-auth-copy {
 
 .mt-auth-field-heading .mt-auth-link {
   flex: none;
-  font-size: 0.76rem;
+  font-size: var(--mt-caption);
 }
 
 .mt-auth-session-choice {
@@ -121,7 +122,7 @@ body[data-page="login"] .mt-auth-copy {
   gap: 0.7rem;
   color: var(--mt-text-soft);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--mt-caption);
   line-height: 1.4;
 }
 

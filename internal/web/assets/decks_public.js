@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  // Expand the sidebar initially without overriding a later choice by the reader.
+  var filters = document.querySelector(".mt-public-decks-filters");
+  if (filters && window.matchMedia("(min-width: 960px)").matches) {
+    filters.open = true;
+  }
+
   var sortField = document.querySelector("[data-public-decks-sort]");
   if (sortField && sortField.form) {
     sortField.addEventListener("change", function () {

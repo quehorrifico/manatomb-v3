@@ -8,12 +8,15 @@
         <h1>My Decks</h1>
         <p>{{ if $ctx }}{{ len $ctx }} saved deck{{ if ne (len $ctx) 1 }}s{{ end }}{{ else }}0 saved decks{{ end }}</p>
       </div>
-      <a href="/decks/new" class="mt-btn mt-btn--primary mt-deck-library__new">
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 5v14M5 12h14"></path>
-        </svg>
-        Build New Deck
-      </a>
+      <div class="mt-deck-library__actions">
+        <a href="/decks/import" class="mt-btn mt-btn--secondary">Import</a>
+        <a href="/decks/new" class="mt-btn mt-btn--primary mt-deck-library__new">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          Build New Deck
+        </a>
+      </div>
     </header>
 
     {{ if $ctx }}

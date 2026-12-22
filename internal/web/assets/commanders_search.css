@@ -51,7 +51,8 @@ body[data-page="commanders-search"] .mt-btn:hover {
 .mt-commander-browser__heading h1 {
   margin: 0;
   color: var(--mt-text);
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 740;
   letter-spacing: -0.045em;
   line-height: 1.02;
@@ -76,7 +77,7 @@ body[data-page="commanders-search"] .mt-btn:hover {
 
 .mt-commander-browser__search .mt-control {
   min-height: 3.4rem;
-  border-radius: 0.8rem;
+  border-radius: var(--mt-radius-panel);
   background: var(--mt-surface);
   padding-right: 1rem;
 }

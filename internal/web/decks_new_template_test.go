@@ -15,22 +15,22 @@ func TestDeckBuilderStartIsFlatGuestFriendlyAndResumable(t *testing.T) {
 	for _, needle := range []string{
 		`data-theme="tomb"`,
 		`<title>Build a Deck | ManaTomb</title>`,
-		`How do you want to start?`,
+		`Build a Deck`,
 		`Build and playtest without an account.`,
-		`Support for more formats coming soon.`,
+		`Your draft stays in this browser.`,
 		`<h2 class="mt-builder-start__choice-title">Commander</h2>`,
-		`100 card, singleton, multiplayer format`,
+		`Build a 100-card singleton deck`,
 		`href="/decks/new/workbench?format=Standard&amp;reset=1"`,
 		`<h2 class="mt-builder-start__choice-title">Standard</h2>`,
-		`60 card, rotating format using cards from recent sets`,
+		`Build with at least 60 cards from recent sets.`,
 		`<h2 class="mt-builder-start__choice-title">Sandbox</h2>`,
-		`No format restrictions`,
+		`Try any cards without format restrictions.`,
 		`class="mt-builder-start__import-section"`,
 		`class="mt-builder-start__import"`,
 		`aria-labelledby="builder-import-title"`,
 		`aria-describedby="builder-import-copy"`,
 		`Already have a decklist?`,
-		`Upload or paste an existing deck list and continue working on it.`,
+		`Paste a list or upload a TXT or CSV file.`,
 		`data-builder-resume-block`,
 		`data-builder-resume`,
 		`data-builder-resume-link`,
@@ -94,13 +94,13 @@ func TestDeckBuilderStartUsesSignedInCopy(t *testing.T) {
 		Data:        deckNewPageData{},
 	})
 
-	if !strings.Contains(body, "shape and save the deck from one shared workspace") {
+	if !strings.Contains(body, "Your new deck saves to My Decks.") {
 		t.Fatalf("signed-in deck builder copy is missing: %s", body)
 	}
 	if strings.Contains(body, "Your draft stays saved on this device until you sign in") {
 		t.Fatalf("signed-in deck builder rendered guest-only copy: %s", body)
 	}
-	if strings.Contains(body, "Support for more formats coming soon.") {
+	if strings.Contains(body, "Your draft stays in this browser.") {
 		t.Fatalf("signed-in deck builder rendered guest-only format copy: %s", body)
 	}
 }

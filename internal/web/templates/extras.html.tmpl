@@ -1,16 +1,23 @@
 {{ define "extras" }}
-{{ template "layout_header" . }}
-<section class="py-6 space-y-6" aria-labelledby="extras-title">
-  <div class="space-y-3 text-center"><h1 id="extras-title" class="mt-title">Extras</h1><p class="mt-text-muted">Take a deck for a spin, test your card knowledge, or crack a pack.</p></div>
-  <a href="/cpu" class="mt-action-card block space-y-3" aria-labelledby="extras-playtest">
-    <h2 id="extras-playtest" class="mt-text-primary text-xl font-semibold">Playtest</h2>
-    <p class="mt-text-muted">Play your Commander deck against a CPU, with Magic’s rules handled by Forge. Choose a saved deck or bring a decklist.</p>
-  </a>
-  <div class="grid gap-3 sm:grid-cols-3">
-    <a href="/games/guess-card" class="mt-action-card space-y-2"><h2 class="mt-text-primary font-semibold">Guess the Card, Win the Card</h2><p class="mt-text-muted text-sm">Ask yes-or-no clues, then name the hidden card.</p></a>
-    <a href="/games/spellify" class="mt-action-card space-y-2"><h2 class="mt-text-primary font-semibold">Tombscript</h2><p class="mt-text-muted text-sm">Reveal characters to decode a hidden Commander staple.</p></a>
-    <a href="/games/pack-opening" class="mt-action-card space-y-2"><h2 class="mt-text-primary font-semibold">Pack Crack</h2><p class="mt-text-muted text-sm">Choose a set and reveal a simulated booster pack.</p></a>
-  </div>
-</section>
-{{ template "layout_footer" . }}
+  {{ template "layout_header" . }}
+  <section class="mt-games-page" aria-labelledby="extras-title">
+    <h1 id="extras-title" class="mt-title">Playtest</h1>
+    <p>Draw a hand, try a few turns, then return to your deck to make changes.</p>
+    {{ template "resume_draft" . }}
+    <div class="mt-home-links">
+      <section>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="m13 11 7 5-7 5z"/></svg>
+        <h2>{{ if .CurrentUser }}<a href="/decks">My Decks</a>{{ else }}<a href="/decks/import">Import a decklist</a>{{ end }}</h2>
+        <p>{{ if .CurrentUser }}Choose Playtest on any saved deck.{{ else }}Paste a list, open it in the editor, then choose Playtest.{{ end }}</p>
+        <a href="/decks/new">Build a Deck</a>
+      </section>
+      <section>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4l5 1 15 16-4 4L5 9zM17 28l11-11m-5 6 6 6M19 10l5-5 5-1-1 5-5 5M4 17l11 11m-6-5-6 6m5-8 4-4"/></svg>
+        <h2><a href="/cpu">Play against the CPU</a></h2>
+        <p>Play Commander against Forge with a saved deck or a pasted list. Sign-in required.</p>
+      </section>
+    </div>
+    {{ template "game_links" . }}
+  </section>
+  {{ template "layout_footer" . }}
 {{ end }}

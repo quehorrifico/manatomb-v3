@@ -1,7 +1,7 @@
 .mt-card-results-page {
   width: min(calc(100% - clamp(2rem, 5vw, 5rem)), 90rem);
   margin: 0 auto;
-  padding: clamp(1rem, 2.8vw, 2rem) 0 clamp(3rem, 7vw, 5rem);
+  padding: .5rem 0 clamp(3rem, 7vw, 5rem);
 }
 
 .mt-card-results-page *,
@@ -26,7 +26,8 @@
   margin: 0;
   overflow-wrap: anywhere;
   color: var(--mt-text);
-  font-size: clamp(1.85rem, 4vw, 2.8rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 740;
   letter-spacing: -0.04em;
   line-height: 1.06;
@@ -35,7 +36,7 @@
 .mt-card-results-heading p {
   margin: 0.55rem 0 0;
   color: var(--mt-text-muted);
-  font-size: 0.84rem;
+  font-size: var(--mt-ui);
   line-height: 1.5;
 }
 
@@ -52,7 +53,7 @@
   background: var(--mt-surface);
   color: var(--mt-text);
   box-shadow: none;
-  font-size: 0.76rem;
+  font-size: var(--mt-caption);
 }
 
 .mt-card-results-sort .mt-control:focus-visible {
@@ -106,7 +107,7 @@
 
 .mt-card-results-chip__remove {
   color: var(--mt-text-muted);
-  font-size: 0.9rem;
+  font-size: var(--mt-ui);
   line-height: 1;
 }
 
@@ -131,7 +132,7 @@
 
 .mt-card-results-refine {
   margin-top: 0.9rem;
-  border-radius: 0.8rem;
+  border-radius: var(--mt-radius-panel);
   background: color-mix(in srgb, var(--mt-surface) 76%, transparent);
 }
 
@@ -143,7 +144,7 @@
   gap: 1rem;
   padding: 0.75rem 1rem;
   color: var(--mt-text-soft);
-  font-size: 0.8rem;
+  font-size: var(--mt-caption);
   font-weight: 680;
   list-style: none;
   cursor: pointer;
@@ -169,7 +170,7 @@
 }
 
 .mt-card-results-refine > summary:focus-visible {
-  border-radius: 0.8rem;
+  border-radius: var(--mt-radius-panel);
   outline: 2px solid var(--mt-focus);
   outline-offset: 2px;
 }
@@ -236,8 +237,13 @@
   height: 100%;
   place-items: center;
   padding: 1rem;
-  color: var(--mt-text-muted);
-  font-size: 0.72rem;
+  border: 1px solid var(--mt-border);
+  border-radius: inherit;
+  outline: 1px solid var(--mt-border-subtle);
+  outline-offset: -.5rem;
+  color: var(--mt-text-soft);
+  font: bold 1.125rem/1.25 var(--mt-font-display);
+  overflow-wrap: anywhere;
   text-align: center;
 }
 
@@ -257,7 +263,7 @@
   min-height: 2.56em;
   overflow: hidden;
   color: var(--mt-text);
-  font-size: 0.86rem;
+  font-size: var(--mt-ui);
   font-weight: 680;
   line-height: 1.28;
   overflow-wrap: anywhere;
@@ -350,7 +356,7 @@
   max-width: 32rem;
   margin: 0.6rem auto 0;
   color: var(--mt-text-muted);
-  font-size: 0.84rem;
+  font-size: var(--mt-ui);
   line-height: 1.6;
 }
 
@@ -435,7 +441,7 @@
   }
 
   .mt-card-result__name {
-    font-size: 0.78rem;
+    font-size: var(--mt-caption);
   }
 
   .mt-card-result__facts {

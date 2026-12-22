@@ -5,7 +5,19 @@
   <div class="mt-deck-import-page">
     <header class="mt-deck-import-heading">
       <h1>Import a Decklist</h1>
-      <p>Paste or upload a TXT or CSV decklist, then continue building in ManaTomb.</p>
+      <p>Paste your list or upload a TXT or CSV file. Use one line per card and put the quantity first.</p>
+      <details class="mt-import-example">
+        <summary>Example decklist</summary>
+        <pre>Commander
+1 Atraxa, Grand Unifier (ONE) 196
+
+Deck
+1 Sol Ring (CMM) 396
+1 Swords to Plowshares
+
+Sideboard
+1 Swan Song</pre>
+      </details>
     </header>
 
     <form method="POST" action="/decks/import" class="mt-deck-import-paste" data-import-form>

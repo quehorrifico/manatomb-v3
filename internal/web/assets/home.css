@@ -1,0 +1,111 @@
+.mt-guest-home, .mt-games-page {
+  max-width: 54rem;
+  margin-inline: auto;
+  padding-block: .5rem 2rem;
+}
+
+.mt-home-masthead, .mt-home-masthead h1, .mt-home-masthead nav, .mt-home-tools {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mt-home-masthead { justify-content: space-between; }
+.mt-home-masthead h1 {
+  gap: .25em;
+  font: bold clamp(1.55rem, 4vw, 2rem)/1 var(--mt-font-display);
+  letter-spacing: -.04em;
+}
+.mt-home-masthead .mt-brand-mark { width: 1em; }
+
+.mt-home-catalog { margin: clamp(2rem, 7vh, 5rem) 0 1.75rem; }
+.mt-home-label {
+  display: block;
+  margin-bottom: .75rem;
+  font: bold clamp(1.85rem, 4vw, 2.65rem)/1.15 var(--mt-font-display);
+  letter-spacing: -.035em;
+}
+.mt-home-search-shell { min-height: 3.5rem; }
+.mt-home-search-shell .mt-home-search-input { padding-inline: 1rem; }
+.mt-home-submit {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  color: var(--mt-on-accent);
+  background: var(--mt-accent);
+  border-radius: 0 var(--mt-radius) var(--mt-radius) 0;
+}
+.mt-home-submit:hover { background: var(--mt-accent-strong); }
+.mt-home-submit svg, .mt-home-links svg, .mt-home-list svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.mt-home-tools { justify-content: space-between; margin-top: .35rem; gap: .5rem; }
+.mt-home-tools a, .mt-home-action, .mt-home-links section > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--mt-ui);
+  font-weight: 600;
+}
+.mt-home-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  border-block: 1px solid var(--mt-border-subtle);
+  padding-block: 1.75rem 1rem;
+}
+.mt-home-links section {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .35rem .9rem;
+}
+.mt-home-links svg { color: var(--mt-accent); width: 1.9rem; }
+.mt-home-links h2 { font: bold 1.65rem/1.2 var(--mt-font-display); letter-spacing: -.025em; }
+.mt-home-links h2 a { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .6rem; }
+.mt-home-links h2 a::after { content: "→"; color: var(--mt-accent); font: 1.2rem var(--mt-font-sans); }
+.mt-home-links section > a, .mt-home-links p { grid-column: 2; }
+.mt-home-links section > a { color: var(--mt-accent-text); justify-self: start; }
+.mt-home-links p, .mt-games-page > p { color: var(--mt-text-soft); font-size: var(--mt-ui); line-height: 1.55; }
+.mt-home-games { margin-top: 1.75rem; }
+.mt-home-games h2 { font-weight: 600; color: var(--mt-text-muted); font-size: var(--mt-ui); }
+.mt-home-list { display: flex; flex-wrap: wrap; column-gap: 2rem; }
+.mt-home-list a { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; font-size: var(--mt-ui); }
+.mt-home-list svg { color: var(--mt-accent); width: 1.3rem; }
+.mt-home-list strong { font-weight: 500; }
+.mt-guest-home a:hover, .mt-games-page a:hover { color: var(--mt-accent-text); text-decoration: underline; }
+.mt-games-page > p { margin: .6rem 0 1.75rem; }
+.mt-games-page .mt-home-list { display: grid; gap: 1rem; margin-top: 1rem; }
+.mt-games-page .mt-home-list a { display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; }
+.mt-games-page .mt-home-list svg { grid-row: span 2; width: 1.75rem; }
+.mt-games-page .mt-home-list span { color: var(--mt-text-muted); }
+.mt-guest-home .mt-home-list span { display: none; }
+
+@media (max-width: 40rem) {
+  .mt-guest-home { padding-top: 0; }
+  .mt-home-tools a, .mt-home-action { font-size: var(--mt-caption); }
+  .mt-home-catalog { margin-block: 1.5rem 1rem; }
+  .mt-home-links { grid-template-columns: 1fr; gap: .75rem; padding-block: .8rem; }
+  .mt-home-links section { row-gap: 0; }
+  .mt-home-links section + section { padding-top: .75rem; border-top: 1px solid var(--mt-border-subtle); }
+  .mt-home-games { margin-top: 1rem; }
+  .mt-home-list { column-gap: 1rem; }
+  .mt-home-masthead nav { gap: .6rem; }
+  .mt-home-tools { flex-wrap: wrap; }
+}
+
+.mt-home-resume a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--mt-accent-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  padding-block: 1rem;
+  border-top: 1px solid var(--mt-border-subtle);
+}

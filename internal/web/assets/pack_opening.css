@@ -32,7 +32,8 @@
 .mt-pack__header h1 {
   margin: 0;
   color: var(--mt-text);
-  font-size: clamp(2.25rem, 7vw, 4.65rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 780;
   letter-spacing: -0.055em;
   line-height: 0.95;
@@ -46,7 +47,7 @@
 
 .mt-pack__message {
   margin: -1.25rem 0 1.75rem;
-  border-radius: 0.65rem;
+  border-radius: var(--mt-radius);
   padding: 0.7rem 0.9rem;
   font-size: 0.88rem;
 }
@@ -138,7 +139,7 @@
   gap: 0.7rem;
   scroll-snap-align: start;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.85rem;
+  border-radius: var(--mt-radius-panel);
   background: color-mix(in srgb, var(--mt-surface) 68%, transparent);
   padding: 0.8rem;
   color: var(--mt-text-soft);
@@ -210,7 +211,7 @@
   border: 1px solid var(--mt-border-control);
   border-radius: 50%;
   color: var(--mt-text-muted);
-  font-family: var(--mt-font-mono);
+  font-family: var(--mt-font-sans);
   font-size: 0.58rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -226,7 +227,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   color: var(--mt-text-muted);
-  font-family: var(--mt-font-mono);
+  font-family: var(--mt-font-sans);
   font-size: 0.68rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -244,7 +245,7 @@
   align-content: center;
   gap: 0.28rem;
   border: 1px solid var(--mt-border-control);
-  border-radius: 0.85rem;
+  border-radius: var(--mt-radius-panel);
   background: transparent;
   padding: 0.9rem 1rem;
   color: var(--mt-text-soft);
@@ -314,7 +315,7 @@
   margin: auto;
   overflow: auto;
   border: 1px solid var(--mt-border-control);
-  border-radius: 1rem;
+  border-radius: var(--mt-radius-panel);
   background: var(--mt-surface-raised);
   padding: 0;
   box-shadow: var(--mt-shadow-popover);
@@ -348,7 +349,7 @@
 .mt-pack-simulation__confidence {
   margin: 0;
   color: var(--mt-accent-text);
-  font-family: var(--mt-font-mono);
+  font-family: var(--mt-font-sans);
   font-size: 0.67rem;
   font-weight: 750;
   letter-spacing: 0.06em;
@@ -409,7 +410,7 @@
 
 .mt-pack-simulation__section li::marker {
   color: var(--mt-accent-text);
-  font-family: var(--mt-font-mono);
+  font-family: var(--mt-font-sans);
   font-weight: 700;
 }
 
@@ -452,7 +453,7 @@
   margin-top: 1.25rem;
   place-items: center;
   overflow: hidden;
-  border-radius: 1.25rem;
+  border-radius: var(--mt-radius-panel);
   background:
     radial-gradient(circle at 50% 30%, var(--mt-accent-soft), transparent 39%),
     linear-gradient(180deg, color-mix(in srgb, var(--mt-surface) 50%, transparent), transparent 72%);
@@ -1094,7 +1095,7 @@
 
   .mt-pack-stage {
     min-height: 34rem;
-    border-radius: 0.9rem;
+    border-radius: var(--mt-radius-panel);
   }
 
   .mt-pack-scene {

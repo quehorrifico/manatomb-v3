@@ -15,7 +15,7 @@ func TestExtrasDiscoveryPage(t *testing.T) {
 	if w.Code != http.StatusOK {
 		t.Fatalf("extras returned %d: %s", w.Code, w.Body.String())
 	}
-	for _, link := range []string{`href="/cpu"`, `href="/games/guess-card"`, `href="/games/spellify"`, `href="/games/pack-opening"`} {
+	for _, link := range []string{`class="mt-home-list"`, `href="/cpu"`, `href="/games/guess-card"`, `href="/games/spellify"`, `href="/games/pack-opening"`} {
 		if !strings.Contains(w.Body.String(), link) {
 			t.Errorf("missing activity link %s", link)
 		}

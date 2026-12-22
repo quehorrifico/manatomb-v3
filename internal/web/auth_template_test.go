@@ -388,7 +388,7 @@ func TestAuthStylesAreFlatTokenDrivenAndMotionless(t *testing.T) {
 		`.mt-auth-form {`,
 		`border-top: 1px solid var(--mt-border-subtle);`,
 		`.mt-auth-page .mt-field-label {`,
-		`font-size: 0.75rem;`,
+		`font-size: var(--mt-caption);`,
 		`color: var(--mt-text-soft);`,
 		`color: var(--mt-accent-text);`,
 		`.mt-auth-session-choice {`,

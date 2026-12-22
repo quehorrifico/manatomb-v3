@@ -25,7 +25,7 @@ body[data-page="home"] .mt-account-home__section-heading {
 
 body[data-page="home"] .mt-account-home__section-heading h2 {
   color: var(--mt-text);
-  font-size: 0.78rem;
+  font-size: var(--mt-caption);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -34,7 +34,7 @@ body[data-page="home"] .mt-account-home__section-heading h2 {
 body[data-page="home"] .mt-account-home__section-heading a,
 body[data-page="home"] .mt-account-home__empty a {
   color: var(--mt-accent-text);
-  font-size: 0.76rem;
+  font-size: var(--mt-caption);
   font-weight: 700;
   text-decoration: none;
 }
@@ -62,7 +62,7 @@ body[data-page="home"] .mt-account-home__recent-deck {
   min-width: 0;
   gap: 0.25rem;
   border: 1px solid var(--mt-border-subtle);
-  border-radius: 0.7rem;
+  border-radius: var(--mt-radius);
   background: var(--mt-surface);
   padding: 0.75rem 0.85rem;
   text-decoration: none;
@@ -88,7 +88,7 @@ body[data-page="home"] .mt-account-home__recent-deck strong {
   display: -webkit-box;
   overflow: hidden;
   color: var(--mt-text);
-  font-size: 0.84rem;
+  font-size: var(--mt-ui);
   line-height: 1.35;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
@@ -97,7 +97,7 @@ body[data-page="home"] .mt-account-home__recent-deck strong {
 
 body[data-page="home"] .mt-account-home__recent-deck span {
   color: var(--mt-text-muted);
-  font-size: 0.7rem;
+  font-size: var(--mt-caption);
 }
 
 body[data-page="home"] .mt-account-home__empty {
@@ -109,7 +109,7 @@ body[data-page="home"] .mt-account-home__empty {
   gap: 0.35rem 0.75rem;
   padding: 0.8rem;
   color: var(--mt-text-muted);
-  font-size: 0.78rem;
+  font-size: var(--mt-caption);
   text-align: center;
 }
 
@@ -123,9 +123,9 @@ body[data-page="home"] .mt-home-games .mt-action-card:hover {
 }
 
 .mt-account-page {
-  width: min(100%, 76rem);
+  width: 100%;
   margin-inline: auto;
-  padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem) 4rem;
+  padding: .5rem 0 3rem;
   color: var(--mt-text-soft);
 }
 
@@ -139,7 +139,8 @@ body[data-page="home"] .mt-home-games .mt-action-card:hover {
 
 .mt-deck-library__header h1 {
   color: var(--mt-text);
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-family: var(--mt-font-display);
+  font-size: var(--mt-page-title);
   font-weight: 720;
   letter-spacing: -0.04em;
   line-height: 1.05;
@@ -148,12 +149,17 @@ body[data-page="home"] .mt-home-games .mt-action-card:hover {
 .mt-deck-library__header p {
   margin-top: 0.4rem;
   color: var(--mt-text-muted);
-  font-size: 0.8rem;
+  font-size: var(--mt-caption);
+}
+
+.mt-deck-library__actions {
+  display: flex;
+  gap: .6rem;
 }
 
 .mt-deck-library__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: 0.85rem;
 }
 
@@ -173,7 +179,7 @@ body[data-page="home"] .mt-home-games .mt-action-card:hover {
 
 .mt-deck-library__empty p {
   color: var(--mt-text-muted);
-  font-size: 0.82rem;
+  font-size: var(--mt-caption);
 }
 
 .mt-deck-library__empty > div {
@@ -202,6 +208,6 @@ body[data-page="home"] .mt-home-games .mt-action-card:hover {
   }
 
   .mt-deck-library__new {
-    width: 100%;
+    flex: 1;
   }
 }

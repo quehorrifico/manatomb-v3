@@ -51,7 +51,7 @@ func TestDeckShowUsesPrimaryDecklistWorkspaceAndSharedAssets(t *testing.T) {
 		`id="deck-commander-trigger"`,
 		`aria-label="Open commander actions"`,
 		`class="sr-only">Search cards to add</label>`,
-		`placeholder="Search cards to add to Main"`,
+		`placeholder="Add to Main"`,
 		`class="mt-deck-editor__decklist-toolbar"`,
 		`class="mt-deck-editor__board-meta"`,
 		`id="deck-undo"`,
@@ -136,8 +136,8 @@ func TestDeckShowUsesPrimaryDecklistWorkspaceAndSharedAssets(t *testing.T) {
 		t.Fatal("format selector must live inside the Cards workspace")
 	}
 	playtestIndex := strings.Index(body, `id="deck-analysis-playtest"`)
-	if playtestIndex == -1 || !(cardsPanelIndex < playtestIndex && playtestIndex < analysisPanelIndex) {
-		t.Fatal("Playtest must replace deck progress inside the Cards toolbar")
+	if playtestIndex == -1 || playtestIndex >= cardsPanelIndex {
+		t.Fatal("Playtest must remain available above both workspace panels")
 	}
 	statsIndex := strings.Index(body, `class="mt-deck-editor__stats"`)
 	handIndex := strings.Index(body, `id="deck-analytics-example-hand"`)
@@ -210,7 +210,7 @@ func TestDeckShowUsesPrimaryDecklistWorkspaceAndSharedAssets(t *testing.T) {
 		}
 	}
 	if got := strings.Count(body, `data-deck-playtest`); got != 1 {
-		t.Fatalf("deck editor rendered %d Playtest actions, want one in the Cards toolbar", got)
+		t.Fatalf("deck editor rendered %d Playtest actions, want one in the shared header", got)
 	}
 }
 
@@ -430,6 +430,7 @@ func TestSavedDeckActionsUseInlineGroup(t *testing.T) {
 	for _, needle := range []string{
 		`role="group" aria-label="Deck actions"`,
 		`id="deck-save"`,
+		`class="mt-deck-options"`,
 		`id="deck-export-open"`,
 		`id="deck-sharing-toggle"`,
 		`id="deck-delete-form"`,
@@ -445,7 +446,7 @@ func TestSavedDeckActionsUseInlineGroup(t *testing.T) {
 		}
 	}
 	if got := strings.Count(body, `data-deck-playtest`); got != 1 {
-		t.Fatalf("saved deck editor rendered %d Playtest actions, want one in the Cards toolbar", got)
+		t.Fatalf("saved deck editor rendered %d Playtest actions, want one in the shared header", got)
 	}
 	for _, forbidden := range []string{
 		`id="deck-menu-open"`,

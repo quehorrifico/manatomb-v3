@@ -11,7 +11,7 @@ Start with **Build a Deck** (`/decks/new`). You can build, analyze, playtest, an
 | **Sandbox** | Start at `/decks/new/sandbox` without format restrictions or a required commander. The browser keeps a guest Sandbox draft separate from the Standard or Commander draft. |
 | **Already have a decklist?** | Open **Import a Decklist** (`/decks/import`) to start from an existing list. |
 
-**Guest drafts** stay in this browser on this device. Return to **Build a Deck** and choose **Resume** to reopen the most recent draft with cards. Starting over can replace a draft, and clearing site storage removes it. Use **Export deck** first to keep a copy.
+**Guest drafts** stay in this browser on this device. On the home page or **Build a Deck**, choose **Resume** to reopen the most recent draft with cards. Starting over can replace a draft, and clearing site storage removes it. Use **More → Export deck** first to keep a copy.
 
 ## Import a list or add to a deck
 
@@ -33,7 +33,7 @@ To extend the current deck, use **Cards → Bulk add**. Choose the mainboard, si
 
 1. In **Cards**, adjust quantities and move cards between boards.
 2. Open **Analysis** to review issues, mana curve, card types, and an example opening hand. Try **Another hand** or add notes and tags.
-3. Return to **Cards → Playtest**. Choose **Mulligan** or **Keep** and play out turns manually. Use **Back to Deckbuilder** to continue editing.
+3. Choose **Playtest** above either tab, or launch it directly from **My Decks**. Choose **Mulligan** or **Keep** and play out turns manually. Use **Back to Deckbuilder** to continue editing.
 
 ## Save and publish
 
@@ -41,8 +41,8 @@ From a guest workbench, use **Sign In/Sign Up** in the header. After sign-in, Ma
 
 Starting a new deck while signed in creates a private account deck when the editor opens. Card changes save immediately. Names, notes, tags, and format autosave. **Save deck** submits pending edits immediately.
 
-**Review your notes before publishing.** They appear as the public description. Choose **Make public** to list the deck and share its public page. **Make private** removes public access. Copies other players already saved remain theirs.
+**Review your notes before publishing.** They appear as the public description. Choose **More → Make public** to list the deck and share its public page. **More → Make private** removes public access. Copies other players already saved remain theirs.
 
 ## Discover public decks
 
-Open **Browse Public Decks** (`/decks/public`). Search by name, filter by archetype, or sort by likes, views, or forks. Open a deck to inspect or export it as a guest. Sign in to **Like** another player's deck or choose **Copy to My Decks** to edit a separate private copy. Each signed-in account other than the owner counts at most once per deck for each metric.
+Open **Browse Decks** (`/decks/public`). Search by name, filter by archetype, or sort by likes, views, or forks. Open a deck to inspect or export it as a guest. Sign in to **Like** another player's deck or choose **Copy to My Decks** to edit a separate private copy. Each signed-in account other than the owner counts at most once per deck for each metric.

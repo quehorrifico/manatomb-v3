@@ -669,7 +669,7 @@ func TestCardShowTemplateUsesPrintingGrid(t *testing.T) {
 	if heroIndex == -1 || printingsIndex <= heroIndex {
 		t.Fatal("other printings are not rendered below the card and detail hero")
 	}
-	cardInfoStart := strings.Index(body, `<article class="mt-card-info">`)
+	cardInfoStart := strings.Index(body, `<section class="mt-card-hero"`)
 	if cardInfoStart == -1 {
 		t.Fatal("could not find rendered card details")
 	}
@@ -805,7 +805,7 @@ func TestCardShowTemplateUsesPrintingGrid(t *testing.T) {
 		`color: var(--mt-negative);`,
 		`.mt-card-printing-group {`,
 		`border-top: 1px solid var(--mt-border-strong);`,
-		`.mt-card-printing-facts > div + div {`,
+		`grid-template-columns: 2fr 1fr 1.25fr 1fr;`,
 		`.mt-printings-sort {`,
 		`border: 1px solid var(--mt-border-control);`,
 		`background: var(--mt-surface-strong);`,
@@ -856,7 +856,7 @@ func TestCardShowTemplateKeepsFavoriteActionSignedInOnly(t *testing.T) {
 		Data:        page,
 	})
 
-	start := strings.Index(body, `<article class="mt-card-info">`)
+	start := strings.Index(body, `<section class="mt-card-hero"`)
 	if start == -1 {
 		t.Fatalf("could not find signed-in card details: %s", body)
 	}
